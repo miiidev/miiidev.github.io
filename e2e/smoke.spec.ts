@@ -35,6 +35,22 @@ test('nav jumps to every section, including the last, and marks it current', asy
   }
 });
 
+test('the mouse wheel reaches the very bottom of the page', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'wheel input');
+  await page.evaluate(() => document.fonts.ready);
+  await page.mouse.move(700, 450);
+  await expect
+    .poll(
+      async () => {
+        await page.mouse.wheel(0, 2000);
+        return page.evaluate(() => Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight - 2);
+      },
+      { timeout: 15_000 },
+    )
+    .toBe(true);
+  await expect(page.getByRole('link', { name: 'GitHub, opens in a new tab' })).toBeInViewport();
+});
+
 test('jumped-to headings are not hidden under the nav', async ({ page }) => {
   const nav = page.getByRole('navigation', { name: 'Primary' });
   await nav.getByRole('link', { name: 'Story', exact: true }).click();

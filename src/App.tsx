@@ -6,11 +6,14 @@ import Story from './features/story/Story';
 import Toolkit from './features/toolkit/Toolkit';
 import Contact from './features/contact/Contact';
 import { useSmoothScroll } from './press/smoothScroll';
+import PressCursor from './press/PressCursor';
+import { useInitialHashScroll } from './lib/hashScroll';
 
 const loadMotionFeatures = () => import('./press/motionFeatures').then((mod) => mod.default);
 
 export default function App() {
   useSmoothScroll();
+  useInitialHashScroll();
 
   return (
     <LazyMotion features={loadMotionFeatures} strict>
@@ -29,6 +32,7 @@ export default function App() {
           <Toolkit />
           <Contact />
         </main>
+        <PressCursor />
       </MotionConfig>
     </LazyMotion>
   );

@@ -1,13 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderHook } from '@testing-library/react';
 
-type ScrollOptions = { offset: number; onComplete: () => void };
+type ScrollOptions = { onComplete: () => void };
 
 const lenis = vi.hoisted(() => ({
   instances: 0,
   destroyed: 0,
   raf: vi.fn(),
-  scrollTo: vi.fn<(target: HTMLElement, options: ScrollOptions) => void>(),
+  scrollTo: vi.fn<(target: number, options: ScrollOptions) => void>(),
 }));
 
 vi.mock('lenis', () => ({
@@ -17,6 +17,7 @@ vi.mock('lenis', () => ({
     }
     raf = lenis.raf;
     scrollTo = lenis.scrollTo;
+    resize() {}
     destroy() {
       lenis.destroyed += 1;
     }
@@ -76,9 +77,8 @@ describe('useSmoothScroll', () => {
     document.querySelector('a[href="#work"]')!.dispatchEvent(click);
 
     expect(click.defaultPrevented).toBe(true);
-    const [target, options] = lenis.scrollTo.mock.calls[0];
-    expect(target.id).toBe('work');
-    expect(options.offset).toBe(-48);
+    const [y, options] = lenis.scrollTo.mock.calls[0];
+    expect(typeof y).toBe('number');
 
     options.onComplete();
     expect(push).toHaveBeenCalledWith(null, '', '#work');

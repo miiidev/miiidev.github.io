@@ -23,6 +23,21 @@ function readEnvironment(): Environment {
 
 const navOffset = () => (window.matchMedia('(min-width: 48rem)').matches ? -DESKTOP_NAV_OFFSET_PX : 0);
 
+interface ScrollTargetInput {
+  scrollY: number;
+  targetTop: number;
+  offset: number;
+  maxScroll: number;
+}
+
+/**
+ * Where to scroll so the target's top sits just below the nav, clamped to the page. Computed from
+ * the real scroll position: Lenis's own idea of it can drift when the page height changes.
+ */
+export function scrollTargetY({ scrollY, targetTop, offset, maxScroll }: ScrollTargetInput): number {
+  return Math.min(Math.max(scrollY + targetTop + offset, 0), Math.max(maxScroll, 0));
+}
+
 const isPlainClick = (e: MouseEvent) =>
   !e.defaultPrevented && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
 
@@ -53,8 +68,15 @@ export function useSmoothScroll(): void {
       const anchor = anchorTarget(e);
       if (!anchor) return;
       e.preventDefault();
-      lenis.scrollTo(anchor.target, {
+      // Re-measure first: Lenis caches the page height, which grows as fonts and images arrive.
+      lenis.resize();
+      const y = scrollTargetY({
+        scrollY: window.scrollY,
+        targetTop: anchor.target.getBoundingClientRect().top,
         offset: navOffset(),
+        maxScroll: document.documentElement.scrollHeight - window.innerHeight,
+      });
+      lenis.scrollTo(y, {
         onComplete: () => {
           history.pushState(null, '', anchor.hash);
           anchor.target.focus({ preventScroll: true });
@@ -63,7 +85,13 @@ export function useSmoothScroll(): void {
     };
     document.addEventListener('click', onClick);
 
+    // Keep Lenis's scroll limit in step with the page as fonts, images and content settle;
+    // a stale limit stops wheel scrolling short of the bottom.
+    const heightWatch = new ResizeObserver(() => lenis.resize());
+    heightWatch.observe(document.body);
+
     return () => {
+      heightWatch.disconnect();
       document.removeEventListener('click', onClick);
       cancelAnimationFrame(frame);
       lenis.destroy();

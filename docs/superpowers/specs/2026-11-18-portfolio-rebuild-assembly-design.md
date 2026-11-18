@@ -8,6 +8,7 @@ Supersedes: `2026-11-18-portfolio-revamp-design.md` ("Inference") and its phase 
 
 - Rev 1: Assembly concept, full motion, dark base + safety orange.
 - Rev 2: Impeccable direction round. Dark + single neon-style accent was flagged as an AI-default look; Assembly and full motion stayed pinned, the visual world was re-derived. The user chose **The Composing Room** (letterpress composing room). This spec now follows it.
+- Rev 3 (phase 2): press primitives (set lines, lock, cursor) run on CSS transitions armed by IntersectionObserver, with the LOCK spring compiled to a CSS `linear()` easing. Content is visible by default and never waits on the Framer Motion chunk; only off-screen content is armed.
 
 ## Goal
 
@@ -78,7 +79,7 @@ Each item: desktop, **mobile**, **reduced motion**.
 - Smooth scroll (Lenis): desktop `pointer: fine` only; off on touch and reduced motion.
 - Cursor: native cursor stays; a small follower that becomes a "composing" caret over text links, a "pull" handle over formes, a "grab" over sorts. Desktop only; static under reduced motion.
 - Chapter headings are themselves the set line: each heading is set letter by letter (drop, justify); no separate label above it. Mobile: per word. Reduced: shown.
-- Signature spring: the "lock" — short, firm, tiny overshoot (stiffness ≈ 600, damping ≈ 28).
+- Signature spring: the "lock": fast and critically damped (stiffness 900, damping 60), so sorts snap in and stop dead with no bounce (Impeccable flags bounce and elastic easing). Fallback where CSS linear() is unsupported: exponential ease-out.
 
 ### Hero (signature first viewport)
 - 3D metal sorts (React Three Fiber, mirrored letters on cast bodies) drop into a composing stick spanning the upper third, justify, then the line flips to its ultramarine printed impression at ~10vw.
