@@ -1,176 +1,152 @@
-# Portfolio Rebuild — "Assembly"
+# Portfolio Rebuild — "Assembly" in The Composing Room
 
 Date: 2026-11-18
-Status: Draft (direction decided by user; pending review of this spec)
+Status: Approved direction (Rev 2). Design contract: `.impeccable/surfaces/src-app-tsx.md`. Product record: `PRODUCT.md`.
 Supersedes: `2026-11-18-portfolio-revamp-design.md` ("Inference") and its phase 1–3 branches.
+
+## Revision History
+
+- Rev 1: Assembly concept, full motion, dark base + safety orange.
+- Rev 2: Impeccable direction round. Dark + single neon-style accent was flagged as an AI-default look; Assembly and full motion stayed pinned, the visual world was re-derived. The user chose **The Composing Room** (letterpress composing room). This spec now follows it.
 
 ## Goal
 
-Rebuild the portfolio from a **fresh codebase** as a **full-motion** site: cinematic scroll scenes plus tactile interactions, unified by one concept, **Assembly**. Motion is a headline feature, but content is always readable, the site stays smooth on mid-range phones, and visitors who prefer reduced motion get a calm version.
+A fresh-codebase, full-motion portfolio (cinematic scroll scenes plus tactile interaction, with some 3D) where the site visibly **assembles itself**, expressed as a letterpress composing room: words set from metal sorts, projects locked up and pulled as proofs. Content always readable; smooth on mid-range phones; calm version for reduced motion.
 
-## Decisions (user-validated, 2026-11-18)
+## Decisions
 
 | Topic | Decision |
 |---|---|
-| Starting point | New codebase; old components, CSS and the Inference plan are discarded |
-| Data | Preserved: `src/data.ts` (incl. status line), avatar + original photo, project screenshots (WebP + PNG) |
-| Stack | React + Vite + Tailwind + Framer Motion (same as before) |
-| Motion level | Full motion |
-| Motion type | Cinematic (scroll-driven) **and** interactive (cursor + physics) |
-| Concept | **Assembly**: the site builds itself from parts |
-| Mood | Dark base, new accent |
-| Accent | **Safety orange `#FF6A1A`** |
+| Starting point | New codebase; old components, CSS and plans discarded |
+| Data | Preserved: `src/data.ts`, photo + avatar, project screenshots |
+| Stack | React + Vite + TypeScript + Tailwind + Framer Motion; React Three Fiber for 3D; Rapier physics for the type-case toy |
+| Concept (pinned) | Assembly |
+| Motion (pinned) | Full: cinematic + interactive, including 3D |
+| World (chosen) | The Composing Room |
+| Build path | Code-led (no image generation); ambition lives in the direction contract |
 
-## Concept: Assembly
+## The World
 
-You build things, so the site visibly **builds itself**. Every motion is a part moving into place:
+Assembly maps onto the composing room's own sequence. That sequence is the **motion grammar** for the whole site: **drop, justify, lock, ink, pull**.
 
-- **Type assembles:** headings arrive as scattered letters that fly in and snap into the word.
-- **Scenes assemble:** each project is built from its layers (screenshot, UI fragments, labels, tags) that slide in and lock together as you scroll.
-- **Parts are physical:** skills are blocks you can drag, fling and stack.
-- **Snapping:** things settle with a short, firm spring and a tiny overshoot, like a part clicking into a socket. This "click" is the signature feel.
+| Composing room | On the site |
+|---|---|
+| Sorts (single metal letters) | Letters of headings; skills in the type case |
+| Composing stick | Where a heading line is set |
+| Galley | Where finished lines stack: the Story timeline |
+| Chase + quoins (lock-up) | A project being locked up as a forme |
+| Inking roller + press | The scroll-driven transition into a project's proof |
+| Proof sheet | The case study page |
+| Proofreader's marks (vermillion) | Corrections, limits, focus and error states |
+| Job ticket | The contact form |
 
-Disassembly is the reverse: scrolling back up lets parts loosen slightly, never fully scatter (content must stay legible).
+### Palette (direction; exact tokens resolved in build, recorded in DESIGN.md)
+
+| Role | Direction |
+|---|---|
+| Ground | Steel-galley gray (light, cool metal) |
+| Type metal | Lead graphite: sorts, rules, body text |
+| Committed ink | Ultramarine press blue: every impression and proof field, 30–50% of key surfaces (committed strategy, not an accent) |
+| Marks | Vermillion, only for proofreader's marks and states |
+
+Light ground, chosen from the scene: a recruiter in daylight at a desk or on a phone; proofs are read on the bed in shop light.
+
+### Type
+
+- Display: a metal-type gothic set tight (resolved in phase 1; avoid Impeccable's default-face list).
+- Body: a sturdy text face from the same era/ethos.
+- No monospace costume and no eyebrow labels or section numbers above headings (Impeccable craft floor). Dates and figures use the text face's tabular numerals. Faces are self-hosted.
 
 ## Information Architecture
 
-| # | Section | Content |
+| Section | World | Content |
 |---|---|---|
-| 00 | Hero | Name assembles from letters; role, bio, status line ("CS @ IIUM · graduating 2030"), View work / Talk |
-| 01 | Work | One pinned, scroll-driven scene per project; each opens a full case study |
-| 02 | Story | Timeline: education, experience, achievements, built up piece by piece |
-| 03 | Toolkit | Physics playground of skill blocks, with an accessible list alongside |
-| 04 | Contact | Form (Formspree), email, GitHub, WhatsApp; magnetic actions |
-| — | `/resume/` | Plain, printable, no motion |
+| Hero | Composing stick | Name set from sorts; role, status ("CS @ IIUM · graduating 2030"); "Pull the first proof" (work), "Talk" |
+| Work | Formes on the bed | One forme per project; each pulls into its proof (case study) |
+| Story | Galley | Education, experience, achievements as set lines stacked in a galley |
+| Toolkit | Type case | Skills as sorts in compartments; physics toy + accessible list |
+| Contact | Job ticket | Form (Formspree) + email, GitHub, WhatsApp |
+| `/resume/` | (outside the world) | Plain, printable, no motion |
+
+Raises kept from the round: every project shows its real state (live, offline tool, archived); each chapter opens with a set slug line; each case study keeps a "limits" line; the type-case toy uses real physics; annotations pin to parts on leader lines.
 
 ## Motion Inventory
 
-Each item lists its desktop behaviour, its **mobile** version, and its **reduced-motion** version.
+Each item: desktop, **mobile**, **reduced motion**.
 
 ### Global
+- Smooth scroll (Lenis): desktop `pointer: fine` only; off on touch and reduced motion.
+- Cursor: native cursor stays; a small follower that becomes a "composing" caret over text links, a "pull" handle over formes, a "grab" over sorts. Desktop only; static under reduced motion.
+- Chapter headings are themselves the set line: each heading is set letter by letter (drop, justify); no separate label above it. Mobile: per word. Reduced: shown.
+- Signature spring: the "lock" — short, firm, tiny overshoot (stiffness ≈ 600, damping ≈ 28).
 
-| Effect | Desktop | Mobile | Reduced motion |
-|---|---|---|---|
-| Smooth (inertial) scroll — Lenis | On | Off (native touch scroll is already smooth; Lenis on touch feels wrong) | Off |
-| Custom cursor: follower ring that grows over links, shows "drag" over blocks, "open" over projects. Native cursor stays visible | On (`pointer: fine` only) | None | Ring kept, no lag/morph |
-| Section transitions: each section's title assembles as it enters | On | On, fewer letters animated (per-word) | Fade in |
-| Snap spring (signature) | stiffness 600, damping 28 (small overshoot) | Same | Instant |
+### Hero (signature first viewport)
+- 3D metal sorts (React Three Fiber, mirrored letters on cast bodies) drop into a composing stick spanning the upper third, justify, then the line flips to its ultramarine printed impression at ~10vw.
+- The **real heading text is in the DOM from first paint** (the 3D sits over/behind it and hands off), so LCP never waits on WebGL.
+- Mobile: 2D version (CSS/DOM sorts dropping and flipping), no WebGL. Reduced: printed impression only.
 
-### 00 Hero
+### Work (main cinematic moment: the proof pull)
+Per project, desktop pinned scene (~150vh):
+1. **Drop**: parts (screenshot, title, tags, state) fall into a chase.
+2. **Lock**: quoins tighten; parts snap square.
+3. **Ink**: a roller passes over the forme (scroll-scrubbed).
+4. **Pull**: the proof sheet peels up and becomes the readable card; leader-line annotations pin to parts.
+- Click or keyboard opens the full **proof** (case study): shared-element morph, `#work/<slug>`, back/Esc close, focus trap.
+- Mobile: no pinning; each forme inks and pulls once as it enters view; proof opens as a full-screen sheet with swipe-down. Reduced: static proofs; open with a fade.
 
-- Letters of the name start scattered (random offset, rotation) and snap together on load in ~700ms. Plays on first paint: implemented with CSS/WAAPI so it does not wait for JS chunks.
-- As you scroll away, the name **disassembles slightly** (letters drift 0–24px), scrubbed by scroll.
-- Role and bio rise in after the name; status line types in.
-- Mobile: same, with smaller offsets. Reduced: everything visible, no movement.
+### Story
+- Lines set into a galley as you scroll (drop, lock). Mobile same (transforms only). Reduced static.
 
-### 01 Work (main cinematic moment)
+### Toolkit (main interactive moment)
+- A 3D type case: skills are sorts you can pick up, toss, and drop into a composing stick to "set" a word (Rapier physics, React Three Fiber). Lazy-loaded near the section; paused off-screen.
+- Accessible parity: a visible grouped list of the same skills; sorts are `aria-hidden`.
+- Mobile/weak GPU: 2D DOM version (drag sorts between compartments). Reduced: static case.
 
-For each project, a **pinned scene** (~150vh of scroll):
-1. The frame (empty card outline) appears.
-2. The screenshot slides into the frame and locks (snap).
-3. UI fragments (tags, a key metric, the one-line summary) assemble around it.
-4. Problem → Approach → Result lines reveal beside it as you keep scrolling.
-5. The scene hands off to the next project (the finished card shrinks into a "built" stack in the corner, then the next frame appears).
+### Contact
+- Job ticket form; fields lock into place once. Primary action has a firm press (no magnetic gimmick unless it fits the world). On send: the ticket is stamped (vermillion mark) and filed.
 
-Interaction on top:
-- Cards **tilt toward the cursor** (max 6°) on desktop.
-- Clicking a scene/card opens the **case study** with a shared-element morph (card grows into the full page). URL `#work/<slug>`, back button closes, Esc closes, focus trapped and returned.
-- Mobile: no pinning (pinning fights touch scroll). Each project is a normal card whose layers assemble once as it enters view; case study opens as a full-screen sheet with swipe-down to close.
-- Reduced motion: static cards; case study opens with a fade.
+## 3D Plan
 
-### 02 Story
-
-- Timeline line draws downward as you scroll; each entry is a block that **slides in and clicks** onto the line.
-- Mobile: same (cheap: transforms only). Reduced: static timeline.
-
-### 03 Toolkit (main interactive moment)
-
-- Physics playground: one block per skill (icon + name), dropped in from above when the section enters view. Drag, fling, stack. Blocks collide with each other and the container walls.
-- Engine: **Matter.js**, lazy-loaded only when the section approaches the viewport (keeps it out of the initial bundle). Runs only while the section is visible (paused off-screen).
-- Mobile: same playground with fewer, larger blocks and a shorter container; touch drag works; page scroll is never captured outside a block.
-- **Accessible parity:** a visible grouped list of the same skills sits beside/below the playground (blocks are `aria-hidden`). Keyboard users get the list; nothing is only in the toy.
-- Reduced motion: no physics; blocks render as a static stacked arrangement.
-
-### 04 Contact
-
-- **Magnetic buttons**: primary actions pull toward the cursor within ~60px and spring back.
-- Heading assembles; form fields slide in and click into place once.
-- Successful send: the form "disassembles" into a confirmation (parts fly off, a single "Sent" block snaps in).
-- Mobile: no magnetic effect. Reduced: plain states.
-
-## Visual System
-
-| Token | Value | Use |
-|---|---|---|
-| `--color-base` | `#0B0C0E` | page |
-| `--color-surface` | `#15171B` | cards, blocks |
-| `--color-raised` | `#1E2126` | hover, sheets |
-| `--color-line` | `#2A2E35` | borders, rails |
-| `--color-ink` | `#EDEEF0` | text |
-| `--color-muted` | `#9AA1AC` | secondary text |
-| `--color-accent` | `#FF6A1A` | safety orange: actions, snap highlights, cursor |
-| `--color-accent-ink` | `#0B0C0E` | text on orange |
-
-Contrast: accent on base ≈ 6.8:1, muted on base ≥ 4.5:1 (verify in phase 1).
-
-Type:
-- Display: **Bricolage Grotesque** (characterful, works letter-by-letter).
-- Body: **Geist**. Labels and data: **Geist Mono**.
-- Hero name: `clamp(3rem, 10vw, 7.5rem)`.
-
-Texture: a faint construction grid on the base (very low contrast, static) and orange "registration marks" (small corner brackets) on frames being assembled. No glows except on the cursor and active snaps.
-
-## Libraries
-
-| Library | Why | Loading |
-|---|---|---|
-| Framer Motion | scroll-linked values, springs, shared layout, drag | `LazyMotion` + async `domMax` |
-| Lenis | inertial smooth scroll on desktop | small; init only on `pointer: fine` and no reduced motion |
-| Matter.js | toolkit physics | dynamic import near the Toolkit section |
-
-No GSAP: Framer Motion's `useScroll` + CSS `position: sticky` covers pinning and scrubbing for this scope.
+- React Three Fiber + drei, loaded as a separate chunk only for the hero (desktop) and the toolkit.
+- Capability gate: WebGL2 available, `pointer: fine` or a strong GPU tier, no reduced motion; otherwise the 2D version renders. The DOM content is always present underneath.
+- Geometry is procedural (extruded letter shapes on cast bodies); no heavy model downloads.
 
 ## Performance Budget
 
 | Metric | Target |
 |---|---|
-| Initial JS (gzip) | ≤ 140 kB (physics and case-study code lazy) |
-| LCP (mobile, 4G) | < 2.0s |
+| Initial JS (gzip) | ≤ 140 kB; 3D and physics in lazy chunks |
+| LCP (mobile, 4G) | < 2.0s, never blocked by WebGL |
 | CLS | < 0.05 |
 | INP | < 200ms |
-| Frame rate | 60fps on desktop; no long frames > 50ms during scroll on a mid-range Android (Chrome, 4× CPU throttle) |
+| Scroll | no long frames > 50ms on a mid-range Android (4× CPU throttle) |
 
-Rules: animate `transform` and `opacity` only; no animated `filter: blur`; scroll-linked work via motion values, never React state per frame; physics paused off-screen.
+Rules: transform and opacity for DOM motion; scroll-linked work via motion values; 3D canvases pause when off-screen; no animated `filter: blur`.
 
 ## Accessibility
 
-- Every split-text heading keeps its real text: `aria-label` on the heading, letter spans `aria-hidden`.
-- Nothing is only available through a toy (Toolkit has its list; case studies are reachable by keyboard).
-- Custom cursor never replaces the native cursor.
-- `prefers-reduced-motion` gives the calm version described per section.
-- WCAG AA contrast, 44px touch targets, visible focus rings (orange), semantic landmarks.
+- Real text in the DOM for every heading; letter spans and 3D are `aria-hidden`.
+- Nothing only reachable through a toy; keyboard access to proofs.
+- WCAG AA contrast (verify ink on ground and marks on ground in phase 1); 44px targets; visible focus (vermillion proof-mark ring).
 
 ## Codebase
 
-Fresh Vite + React + TypeScript app on branch `rebuild/assembly`:
-- Feature folders: `src/features/{hero,work,story,toolkit,contact}`, shared motion primitives in `src/motion/` (split text, snap, magnetic, tilt, cursor, smooth scroll).
-- `src/data.ts` ported as-is; projects gain `slug` and `caseStudy` fields.
-- Tests from day one: Vitest + Testing Library (unit), Playwright (e2e, desktop + mobile), coverage ≥ 80%.
+- Feature folders: `src/features/{hero,work,story,toolkit,contact}`; shared world primitives in `src/press/` (sorts, stick, slug, lock spring, cursor, smooth scroll); 3D in `src/three/` (lazy).
+- Tests from day one: Vitest + Testing Library, Playwright (desktop + mobile), coverage ≥ 80%.
+- Impeccable: read `craft-floor.md` before UI edits; run its detector on changed UI at the end of each phase; finish with the finish reviewer and DESIGN.md.
 
 ## Build Phases
 
-Each phase leaves the site deployable.
-
-1. **Scaffold:** fresh app, tokens, fonts, Lenis, LazyMotion, data port, test setup, base layout and nav.
-2. **Motion primitives:** split-text assemble, snap spring, magnetic, tilt, custom cursor (each with reduced-motion and mobile variants, unit-tested).
-3. **Hero.**
-4. **Work:** pinned scenes (desktop), assembling cards (mobile), case study morph/sheet, hash routing, focus trap.
-5. **Story.**
-6. **Toolkit:** Matter.js playground (lazy), list parity.
-7. **Contact + `/resume/`.**
-8. **QA:** e2e flows, Lighthouse, throttled-CPU scroll check, real devices (one Android, one iPhone).
+1. **Scaffold**: fresh app, design tokens and faces, Lenis, LazyMotion, data port, tests, plain content in every section, base nav.
+2. **Press primitives**: sort/slug setting, lock spring, cursor, capability gate (2D/3D/reduced).
+3. **Hero**: composing stick (2D first, then 3D layer).
+4. **Work**: formes, proof pull, case-study proofs, routing.
+5. **Story**: galley.
+6. **Toolkit**: type case (2D + 3D physics).
+7. **Contact + `/resume/`**.
+8. **Finish**: e2e, performance, Impeccable finish review, DESIGN.md.
 
 ## Content Needed
 
-1. **Case study per project** (autoteambuild, rikugan, LAWCATOR): problem, approach, result (numbers if possible), your role. Drafts from the GitHub READMEs will be used until you replace them, and are marked for review in `src/data.ts`.
-2. One **key metric** per project for the assembling scene (e.g. "3 forensic signals", "478 face landmarks"). Drafts from READMEs are fine to start.
+1. Case study per project: problem, approach, result, role, and one limit. Drafted from READMEs until replaced.
+2. Each project's state (live / offline tool / archived) and year.
