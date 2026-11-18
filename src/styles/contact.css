@@ -5,7 +5,8 @@
   position: relative;
   background-color: var(--color-paper);
   border: 1px solid var(--color-lead);
-  box-shadow: 0 3px 0 var(--color-lead);
+  /* The slip's lower edge: a heavier rule, as a stacked pad of tickets reads. */
+  border-bottom-width: 3px;
   padding: 1.25rem;
 
   @media (min-width: 40rem) {
@@ -66,7 +67,7 @@
   background-color: var(--color-ink);
   color: var(--color-paper);
   font-weight: 600;
-  box-shadow: 0 3px 0 var(--color-ink-deep);
+  box-shadow: 0 8px 14px -8px rgb(22 48 168 / 0.7);
   transition:
     translate 80ms var(--ease-press),
     box-shadow 80ms var(--ease-press),
@@ -78,8 +79,8 @@
 }
 
 .ticket-send:active:not(:disabled) {
-  translate: 0 3px;
-  box-shadow: 0 0 0 var(--color-ink-deep);
+  translate: 0 2px;
+  box-shadow: 0 2px 4px -2px rgb(22 48 168 / 0.7);
 }
 
 .ticket-send:disabled {
@@ -96,7 +97,7 @@
   border: 3px solid var(--color-mark);
   color: var(--color-mark-text);
   font-family: var(--font-display);
-  font-size: 1.75rem;
+  font-size: 1.5rem;
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;

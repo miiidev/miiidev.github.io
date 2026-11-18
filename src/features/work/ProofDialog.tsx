@@ -111,12 +111,12 @@ export default function ProofDialog({ project, onClose }: ProofDialogProps) {
           <div className="proof-handle" aria-hidden="true" {...swipe} />
           <header className="flex items-start justify-between gap-6">
             <div>
-              <p className="tabular text-sm font-medium text-lead-soft">
-                {project.year} · {project.state}
-              </p>
-              <h2 id="proof-title" className="mt-1 text-4xl font-extrabold tracking-[-0.025em] text-ink sm:text-5xl">
+              <h2 id="proof-title" className="text-4xl font-extrabold tracking-[-0.025em] text-ink sm:text-5xl">
                 {project.title}
               </h2>
+              <p className="tabular mt-2 text-sm font-medium text-lead-soft">
+                {project.year} · {project.state}
+              </p>
               <p className="mt-3 max-w-[52ch] text-lg leading-relaxed">{project.description}</p>
             </div>
             <button

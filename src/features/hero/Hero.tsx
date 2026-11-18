@@ -14,7 +14,7 @@ export default function Hero() {
   // Two columns only when the still life is there; otherwise the text keeps the full width.
   const withArt = useScene3D();
   return (
-    <header id="hero" tabIndex={-1} className="mx-auto max-w-6xl overflow-x-clip px-5 pb-12 pt-14 sm:px-8 md:pb-24 md:pt-24">
+    <header id="hero" tabIndex={-1} className="mx-auto max-w-6xl overflow-x-clip px-5 pb-6 pt-14 sm:px-8 md:pb-8 md:pt-16">
       <ComposingStick text={personalInfo.name} />
       <div className={withArt ? 'grid grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] items-center gap-12' : undefined}>
         <div>

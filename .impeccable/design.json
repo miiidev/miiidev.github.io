@@ -1,0 +1,423 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-18T15:14:12.196Z",
+  "title": "Design System: miiidev",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "neutral",
+        "displayName": "Steel Galley",
+        "canonical": "oklch(84.0% 0.007 247.9)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242527",
+          "#3f4245",
+          "#5e6265",
+          "#7f8386",
+          "#a2a5a9",
+          "#c7c9cb",
+          "#eeeeef"
+        ]
+      },
+      "ground-deep": {
+        "role": "neutral",
+        "displayName": "Galley Bed",
+        "canonical": "oklch(79.0% 0.009 247.9)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#232527",
+          "#3f4246",
+          "#5d6266",
+          "#7e8388",
+          "#a1a6aa",
+          "#c7c9cc",
+          "#eeeeef"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Proof Paper",
+        "canonical": "oklch(96.0% 0.003 128.5)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252524",
+          "#414241",
+          "#616160",
+          "#828381",
+          "#a4a5a3",
+          "#c9c9c8",
+          "#eeeeee"
+        ]
+      },
+      "lead": {
+        "role": "neutral",
+        "displayName": "Type Metal",
+        "canonical": "oklch(26.7% 0.009 255.6)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242527",
+          "#3f4246",
+          "#5e6166",
+          "#7f8388",
+          "#a2a5aa",
+          "#c7c9cc",
+          "#eeeeef"
+        ]
+      },
+      "lead-soft": {
+        "role": "neutral",
+        "displayName": "Worn Lead",
+        "canonical": "oklch(42.5% 0.012 252.9)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#232528",
+          "#3e4248",
+          "#5d6268",
+          "#7d8389",
+          "#a0a6ac",
+          "#c6c9cd",
+          "#edeef0"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "oklch(66.0% 0.011 248.0)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#232528",
+          "#3e4347",
+          "#5c6267",
+          "#7d8389",
+          "#a0a6ab",
+          "#c6c9cd",
+          "#edeef0"
+        ]
+      },
+      "ink": {
+        "role": "primary",
+        "displayName": "Ultramarine Press Ink",
+        "canonical": "oklch(45.5% 0.235 266.6)",
+        "tonalRamp": [
+          "#050a1b",
+          "#091962",
+          "#1323b3",
+          "#2649e3",
+          "#4874ff",
+          "#7ca1ff",
+          "#b0c8ff",
+          "#e5efff"
+        ]
+      },
+      "ink-deep": {
+        "role": "primary",
+        "displayName": "Pressed Ink",
+        "canonical": "oklch(38.6% 0.192 266.3)",
+        "tonalRamp": [
+          "#060a19",
+          "#0d1e57",
+          "#17319e",
+          "#2f53cc",
+          "#4d78f4",
+          "#7ba1ff",
+          "#b0c8ff",
+          "#e5efff"
+        ]
+      },
+      "mark": {
+        "role": "secondary",
+        "displayName": "Proofreader's Vermillion",
+        "canonical": "oklch(54.9% 0.190 31.4)",
+        "tonalRamp": [
+          "#160604",
+          "#4c0400",
+          "#820000",
+          "#b41900",
+          "#dd4730",
+          "#ff735c",
+          "#ffb09f",
+          "#ffe7e2"
+        ]
+      },
+      "mark-text": {
+        "role": "secondary",
+        "displayName": "Vermillion Text",
+        "canonical": "oklch(45.6% 0.159 31.5)",
+        "tonalRamp": [
+          "#150705",
+          "#460e06",
+          "#7e0c00",
+          "#a9311f",
+          "#d05642",
+          "#f37e69",
+          "#fdb5a6",
+          "#ffe9e4"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The name in the composing stick, in ink."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings, set from sorts as they arrive."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Project titles on proof sheets and the proof dialog, in ink; 1.875rem on phones, 3rem from 40rem."
+      },
+      "subtitle": {
+        "displayName": "Subtitle",
+        "purpose": "The hero role line and each proof sheet's key fact."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Bios, descriptions and notes, 46 to 65ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Tabular years, periods, dates, status and tags in lead-soft, set after the title."
+      },
+      "action": {
+        "displayName": "Action",
+        "purpose": "Buttons and nav links."
+      }
+    },
+    "shadows": [
+      {
+        "name": "proof-lift",
+        "value": "0 22px 36px -24px rgb(35 38 42 / 0.55)",
+        "purpose": "Under the proof sheet pulled off the forme."
+      },
+      {
+        "name": "held-sort",
+        "value": "0 10px 18px -8px rgb(35 38 42 / 0.55)",
+        "purpose": "A type-case block while dragged."
+      },
+      {
+        "name": "press-ledge",
+        "value": "0 8px 14px -8px rgb(22 48 168 / 0.7)",
+        "purpose": "The primary press (Send) at rest on its ledge."
+      },
+      {
+        "name": "press-ledge-pressed",
+        "value": "0 2px 4px -2px rgb(22 48 168 / 0.7)",
+        "purpose": "The primary press while pressed, with a 2px drop."
+      },
+      {
+        "name": "compartment-recess",
+        "value": "inset 0 2px 4px rgb(35 38 42 / 0.25)",
+        "purpose": "Inside each type-case compartment."
+      },
+      {
+        "name": "rail-edge",
+        "value": "inset 0 1px 0 var(--color-ground-deep)",
+        "purpose": "The lit top edge of the stick rail."
+      },
+      {
+        "name": "dialog-backdrop",
+        "value": "rgb(35 38 42 / 0.55)",
+        "purpose": "Lead wash behind an open proof (backdrop colour, not a shadow)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "lock",
+        "value": "spring { stiffness: 900, damping: 60, mass: 1 } compiled to CSS linear() as --lock-ease / --lock-dur (fallback cubic-bezier(0.16, 1, 0.3, 1), 500ms)",
+        "purpose": "Critically damped, no bounce. Every drop, lock, spring-back and the stamp."
+      },
+      {
+        "name": "ease-press",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "State transitions, the proof panel, view transitions (420ms), the cursor."
+      },
+      {
+        "name": "scroll-driven",
+        "value": "@supports (animation-timeline: view()) and @media screen and (prefers-reduced-motion: no-preference)",
+        "purpose": "Formes and galley. The resting state is the finished state."
+      },
+      {
+        "name": "tiers",
+        "value": "full | flat | calm",
+        "purpose": "full: 3D and all motion (3D only at 64rem or wider); flat: 2D motion, no WebGL; calm: no movement (reduced motion)."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "40rem"
+      },
+      {
+        "name": "md",
+        "value": "48rem"
+      },
+      {
+        "name": "lg",
+        "value": "64rem"
+      },
+      {
+        "name": "pin",
+        "value": "(min-width: 64rem) and (min-height: 44rem)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ink block for the main action: See the work, Read the proof.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#work\">See the work</a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.25rem; background: var(--color-ink); color: var(--color-paper); font-family: var(--font-sans); font-weight: 600; font-size: 1rem; text-decoration: none; border-radius: 0; transition: background-color 150ms linear; } .ds-btn-primary:hover { background: var(--color-ink-deep); } .ds-btn-primary:focus-visible { outline: 2px solid var(--color-mark); outline-offset: 3px; border-radius: 2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Ruled lead outline that turns ink on hover: Get in touch, Close.",
+      "html": "<a class=\"ds-btn-secondary\" href=\"#contact\">Get in touch</a>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.25rem; border: 1px solid var(--color-lead); color: var(--color-lead); font-family: var(--font-sans); font-weight: 600; font-size: 1rem; text-decoration: none; border-radius: 0; transition: color 150ms linear, border-color 150ms linear; } .ds-btn-secondary:hover { border-color: var(--color-ink); color: var(--color-ink); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--color-mark); outline-offset: 3px; border-radius: 2px; }"
+    },
+    {
+      "name": "Send (primary press)",
+      "kind": "button",
+      "refersTo": "button-send",
+      "description": "The firm press on the job ticket: sits on a soft ink ledge and goes down onto it.",
+      "html": "<button class=\"ds-btn-send\" type=\"button\">Send the ticket</button>",
+      "css": ".ds-btn-send { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.5rem; border: 0; border-radius: 0; background: var(--color-ink); color: var(--color-paper); font-family: var(--font-sans); font-weight: 600; font-size: 1rem; cursor: pointer; box-shadow: 0 8px 14px -8px rgb(22 48 168 / 0.7); transition: translate 80ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 80ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms linear; } .ds-btn-send:hover { background: var(--color-ink-deep); } .ds-btn-send:active { translate: 0 2px; box-shadow: 0 2px 4px -2px rgb(22 48 168 / 0.7); } .ds-btn-send:focus-visible { outline: 2px solid var(--color-mark); outline-offset: 3px; border-radius: 2px; }"
+    },
+    {
+      "name": "Ticket Field",
+      "kind": "input",
+      "refersTo": "input-ticket",
+      "description": "An entry written on a rule: label above, no box, mark below.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Your email</span><input class=\"ds-input\" type=\"email\" /></label>",
+      "css": ".ds-field { display: block; } .ds-field-label { display: block; color: var(--color-lead); font-family: var(--font-sans); font-weight: 600; font-size: 1rem; } .ds-input { display: block; width: 100%; margin-top: 0.25rem; min-height: 2.75rem; padding: 0.5rem 0.125rem; background: transparent; border: 0; border-bottom: 1px solid var(--color-lead); border-radius: 0; color: var(--color-lead); font-family: var(--font-sans); font-size: 1.125rem; } .ds-input:hover { border-bottom-color: var(--color-ink); } .ds-input:focus-visible { outline: 2px solid var(--color-mark); outline-offset: 3px; border-radius: 2px; } .ds-input[aria-invalid=\"true\"] { border-bottom: 2px solid var(--color-mark); }"
+    },
+    {
+      "name": "Primary Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Ground bar with one lead rule; the current section in ink with a 2px underline.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-brand\" href=\"#hero\">Ahmad Syahmi</a><span><a class=\"ds-nav-link\" href=\"#work\" aria-current=\"location\">Work</a><a class=\"ds-nav-link\" href=\"#story\">Story</a><a class=\"ds-nav-link\" href=\"#contact\">Talk</a></span></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; background: var(--color-ground); border-bottom: 1px solid var(--color-lead); } .ds-nav-brand, .ds-nav-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.75rem; text-decoration: none; transition: color 150ms linear; } .ds-nav-brand { font-family: var(--font-display); font-weight: 800; font-size: 1rem; color: var(--color-lead); } .ds-nav-link { font-family: var(--font-sans); font-weight: 600; font-size: 0.875rem; color: var(--color-lead); } .ds-nav-link:hover { color: var(--color-ink); } .ds-nav-link[aria-current] { color: var(--color-ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; } .ds-nav-link:focus-visible, .ds-nav-brand:focus-visible { outline: 2px solid var(--color-mark); outline-offset: 3px; border-radius: 2px; }"
+    },
+    {
+      "name": "Proof Sheet",
+      "kind": "card",
+      "refersTo": "proof-sheet",
+      "description": "The pulled proof: paper on a soft lift, the title in ink, the label line after the title.",
+      "html": "<article class=\"ds-proof\"><h3 class=\"ds-proof-title\">rikugan</h3><p class=\"ds-proof-label\">2025 · offline tool</p><p class=\"ds-proof-body\">Offline deepfake detection that discloses every signal and threshold.</p><p class=\"ds-proof-fact\">Every signal shown</p></article>",
+      "css": ".ds-proof { padding: 2rem; border: 1px solid var(--color-lead); border-radius: 0; background: var(--color-paper); color: var(--color-lead); box-shadow: 0 22px 36px -24px rgb(35 38 42 / 0.55); } .ds-proof-title { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 3rem; letter-spacing: -0.025em; line-height: 1; color: var(--color-ink); } .ds-proof-label { margin: 0.5rem 0 0; font-family: var(--font-sans); font-size: 0.875rem; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--color-lead-soft); } .ds-proof-body { margin: 1rem 0 0; max-width: 46ch; font-family: var(--font-sans); font-size: 1.125rem; line-height: 1.625; } .ds-proof-fact { margin: 1.5rem 0 0; font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; color: var(--color-ink); }"
+    },
+    {
+      "name": "Chase",
+      "kind": "custom",
+      "refersTo": "chase",
+      "description": "The iron frame a project is locked into, with quoin wedges.",
+      "html": "<div class=\"ds-chase\"><span class=\"ds-quoin ds-quoin-l\"></span><span class=\"ds-quoin ds-quoin-r\"></span><div class=\"ds-chase-shot\"></div></div>",
+      "css": ".ds-chase { position: relative; padding: 14px 18px; border: 3px solid var(--color-lead); background: var(--color-ground-deep); } .ds-chase-shot { aspect-ratio: 1440 / 684; border: 1px solid var(--color-lead); background: var(--color-paper); } .ds-quoin { position: absolute; top: 32%; width: 9px; height: 36%; background: var(--color-lead); } .ds-quoin-l { left: 3px; clip-path: polygon(0 0, 100% 12%, 100% 88%, 0 100%); } .ds-quoin-r { right: 3px; clip-path: polygon(0 12%, 100% 0, 100% 100%, 0 88%); }"
+    },
+    {
+      "name": "Type Case Block",
+      "kind": "chip",
+      "refersTo": "case-block",
+      "description": "A skill as a sort: paper face, ink letters, a 3px stacked bottom edge; lifts softly when held.",
+      "html": "<span class=\"ds-case\"><span class=\"ds-block\">Python</span><span class=\"ds-block\">React</span><span class=\"ds-block\" tabindex=\"0\">OpenCV</span></span>",
+      "css": ".ds-case { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px; border: 1px solid var(--color-lead); background: var(--color-ground); box-shadow: inset 0 2px 4px rgb(35 38 42 / 0.25); } .ds-block { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.9rem; border: 1px solid var(--color-lead); border-bottom-width: 3px; border-radius: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; letter-spacing: -0.01em; cursor: grab; } .ds-block:active { cursor: grabbing; box-shadow: 0 10px 18px -8px rgb(35 38 42 / 0.55); } .ds-block:focus-visible { outline: 2px solid var(--color-mark); outline-offset: 3px; border-radius: 2px; }"
+    },
+    {
+      "name": "Galley",
+      "kind": "custom",
+      "refersTo": "galley",
+      "description": "The story tray: a lead rail with head and foot bars, hairline leads between slugs, an ink slug marking place.",
+      "html": "<div class=\"ds-galley\"><span class=\"ds-galley-rail\"><span class=\"ds-galley-ink\"></span></span><div class=\"ds-slug\"><span class=\"ds-slug-when\">2025 to 2030</span><strong>BSc Computer Science</strong></div><div class=\"ds-slug\"><span class=\"ds-slug-when\">2024</span><strong>Recognition</strong></div></div>",
+      "css": ".ds-galley { position: relative; padding: 0.5rem 0 0.5rem 2.5rem; font-family: var(--font-sans); color: var(--color-lead); } .ds-galley::before, .ds-galley::after { content: \"\"; position: absolute; left: 0; z-index: 1; width: 2.25rem; height: 5px; background: var(--color-lead); } .ds-galley::before { top: 0; } .ds-galley::after { bottom: 0; } .ds-galley-rail { position: absolute; top: 0; bottom: 0; left: 0; width: 2px; background: var(--color-lead); } .ds-galley-ink { position: absolute; bottom: 0; left: 0; width: 5px; height: 2.5rem; background: var(--color-ink); } .ds-slug { display: grid; grid-template-columns: 11rem 1fr; gap: 2rem; padding: 1.25rem 0; border-top: 1px solid var(--color-rule); font-size: 1.125rem; } .ds-slug-when { font-size: 0.875rem; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--color-lead-soft); }"
+    },
+    {
+      "name": "Job Ticket",
+      "kind": "card",
+      "refersTo": "ticket",
+      "description": "The contact slip: paper with a 3px stacked bottom edge and a ruled head.",
+      "html": "<div class=\"ds-ticket\"><div class=\"ds-ticket-head\"><strong>Job ticket</strong><time>18 Nov 2026</time></div></div>",
+      "css": ".ds-ticket { padding: 2rem; border: 1px solid var(--color-lead); border-bottom-width: 3px; border-radius: 0; background: var(--color-paper); color: var(--color-lead); } .ds-ticket-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--color-lead); } .ds-ticket-head strong { font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; } .ds-ticket-head time { font-family: var(--font-sans); font-size: 0.875rem; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--color-lead-soft); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Composing Room",
+    "overview": "The portfolio is hand-set from metal type and pulled as proofs. Every surface is a piece of a working letterpress shop: a steel galley ground, lead-graphite sorts and rules, sheets of proof paper, and one ultramarine press ink that carries every impression. The site visibly builds itself from parts, and the motion grammar is the shop's own: drop, justify, lock, ink, pull. Sorts fall into a composing stick, quoins lock a forme in its chase, a roller passes, a sheet peels up as the proof.\n\nDensity is calm and editorial: one wide column (72rem) of generous sections, square corners throughout, weight carried by heavy type and lead rules rather than by fills or shadows. Colour is committed and scarce: the gray ground does almost all the work, ink is the single voice, and vermillion appears only as a proofreader's mark. The world refuses the dark developer portfolio: hero over a card grid with a neon accent.\n\nMotion demonstrates craft but never hides content. Every animated piece rests in its finished state; the motion plays only where the browser supports it and the visitor allows it, and three tiers (full, flat, calm) decide how much plays.",
+    "keyCharacteristics": [
+      "Steel-gray ground (not white, not dark), proof-paper sheets laid on it.",
+      "One ink: ultramarine for every impression, link and primary action.",
+      "Vermillion only as a proofreader's mark: focus, errors, limits, the filed stamp.",
+      "Tight, heavy grotesque display set like metal type; a plain sans for reading.",
+      "Square corners, lead rules, stacked edges as heavier bottom borders.",
+      "Shop-floor components: composing stick, chase and quoins, proof sheet, galley, type case, job ticket.",
+      "Resting state is the finished state; motion is a replay of how it was made."
+    ],
+    "rules": [
+      {
+        "name": "The One Ink Rule",
+        "body": "Ultramarine is the only colour that prints. If something is an impression, a link, or the primary action, it is ink; nothing else on the page is coloured.",
+        "section": "colors"
+      },
+      {
+        "name": "The Proofreader's Mark Rule",
+        "body": "Vermillion marks, it never decorates. It appears for focus, error, limits left standing and the filed stamp, and never as an accent, a fill or a call to action.",
+        "section": "colors"
+      },
+      {
+        "name": "The Hairline Is Not Text Rule",
+        "body": "`rule` fails text contrast by design and is reserved for decorative leads. Secondary text is always `lead-soft`. Contrast pairs are verified in `src/lib/color.test.ts`.",
+        "section": "colors"
+      },
+      {
+        "name": "The Metal Type Rule",
+        "body": "Display text is Bricolage at 800 with negative tracking (-0.025em to -0.035em) and line height 0.95, and it never exceeds 6rem.",
+        "section": "typography"
+      },
+      {
+        "name": "The Title Leads Rule",
+        "body": "A title stands first. Year, state and period follow it as a tabular `lead-soft` label line; nothing is set above a title to announce it.",
+        "section": "typography"
+      },
+      {
+        "name": "The Two Faces Rule",
+        "body": "The build carries two faces, display and reading. Small labels are the reading face with tabular numerals, never a third face.",
+        "section": "typography"
+      },
+      {
+        "name": "The Stacked Edge Rule",
+        "body": "A thing with body (a sort, a pad of tickets) shows its thickness as a heavier bottom rule, 1px sides and a 3px bottom, not as an offset shadow.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Soft Shadow Rule",
+        "body": "Every shadow has blur and a negative spread. A shadow is a response to lift or pressure (pulled, held, pressed), never decoration at rest.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep ultramarine (`ink`) as the only printing colour: impressions, links, primary actions, the current nav item.",
+      "**Do** reserve vermillion for marks: focus ring, errors, limits, the filed stamp.",
+      "**Do** set display type in Bricolage at 800, tight (-0.025em to -0.035em, line height 0.95), no larger than 6rem.",
+      "**Do** put year, state and period after the title, as a 0.875rem tabular `lead-soft` line.",
+      "**Do** show thickness with a heavier bottom rule (1px sides, 3px bottom) and keep corners square.",
+      "**Do** keep shadows soft, negatively spread and lead- or ink-tinted, and only for lift or pressure.",
+      "**Do** make the resting state the finished state; gate scroll-driven motion behind `@supports (animation-timeline: view())` and `prefers-reduced-motion: no-preference`.",
+      "**Do** use the critically damped LOCK spring for drops and locks; keep 44px touch targets."
+    ],
+    "donts": [
+      "**Don't** build the dark developer portfolio: a dark ground, a hero over a card grid, a neon accent.",
+      "**Don't** set eyebrows or kickers (year, state or category) above a title.",
+      "**Don't** use hard, zero-blur offset shadows; thickness is a stacked bottom edge.",
+      "**Don't** run a full-height ink stripe down the side of a section; the galley marks place with a short ink slug on a lead rail.",
+      "**Don't** use bounce or elastic easing; the lock stops dead.",
+      "**Don't** use vermillion as an accent, fill or call to action, or `rule` for text.",
+      "**Don't** round cards, sheets, fields or buttons.",
+      "**Don't** hide content behind motion; nothing waits on an animation to be readable."
+    ]
+  }
+}

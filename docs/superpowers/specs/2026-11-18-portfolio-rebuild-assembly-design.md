@@ -151,6 +151,13 @@ Rules: transform and opacity for DOM motion; scroll-linked work via motion value
 6. **Toolkit**: type case (2D + 3D physics).
 7. **Contact + `/resume/`**.
 8. **Finish**: e2e, performance, Impeccable finish review, DESIGN.md.
+   - As built (phase 8):
+     - **Performance:** the first load is ~96 kB JS and ~11 kB CSS gzip. Budgets of 110 kB and 14 kB are enforced in `e2e/performance.spec.ts`, along with no 3D or motion chunk at first load, CLS < 0.1 and LCP < 2.5 s on a local preview. The 3D chunk (~244 kB gzip; Fiber imports the whole three namespace) loads only on capable wide desktops; shrinking it stays an open option.
+     - **Finish review** (Impeccable reviewer, run through its fallback instructions because the dedicated agent is not installed; two rounds):
+       - Fixed: an empty pinned chase mid-scroll, eyebrow lines above titles, hard offset shadows, the full-height ink side stripe (now a galley tray with an ink slug), the phone gutter, the first-viewport spacing, and a layout-bound slug animation (now translate).
+       - Kept by citation: the visible skill list (accessible parity).
+       - Open for the owner: the first forme just below the fold at 1440×900, the case-study text, and two data typos.
+     - **DESIGN.md** and `.impeccable/design.json` record the built system.
 
 ## Content Needed
 

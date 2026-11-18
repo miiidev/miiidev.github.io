@@ -17,6 +17,13 @@
   font-size: clamp(3rem, 9vw, 6rem);
 }
 
+/* Phones: the gutter is too narrow to hang the stick's head into; keep it inside. */
+@media (max-width: 39.99rem) {
+  .composing-stick {
+    margin-inline-start: 0;
+  }
+}
+
 @media (min-width: 48rem) {
   .composing-stick {
     width: max-content;
@@ -185,9 +192,9 @@
    The slot is reserved at first render (fixed aspect), so the lazy canvas never shifts layout. */
 .still-life-slot {
   position: relative;
-  aspect-ratio: 5 / 4;
+  aspect-ratio: 1 / 1;
   width: 100%;
-  margin-top: 1.5rem;
+  margin-block: -2rem;
 }
 
 .still-life {

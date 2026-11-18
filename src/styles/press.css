@@ -73,7 +73,7 @@
 .press-cursor[data-mode="pull"] .press-cursor__shape {
   width: 34px;
   height: 8px;
-  border-radius: 4px;
+  border-radius: 2px;
   border-color: var(--color-ink);
   background-color: var(--color-ink);
 }

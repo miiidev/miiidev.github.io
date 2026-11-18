@@ -156,16 +156,17 @@
         animation-timing-function: linear;
       }
 
+      /* Parts drop in on the approach, so the chase is never pinned empty. */
       .forme .part {
         animation-name: forme-drop;
-        animation-range: contain 0% contain 18%;
+        animation-range: entry 50% contain 10%;
       }
       .forme .annotation--stack {
-        animation-range: contain 6% contain 22%;
+        animation-range: entry 70% contain 14%;
       }
       .forme .quoin {
         animation-name: quoin-lock;
-        animation-range: contain 14% contain 26%;
+        animation-range: contain 8% contain 20%;
       }
       .forme .forme-roller {
         animation-name: roller-pass;
@@ -185,7 +186,7 @@
       }
       .forme .forme-title {
         animation-name: forme-drop, title-ink;
-        animation-range: contain 0% contain 18%, contain 30% contain 48%;
+        animation-range: entry 50% contain 10%, contain 30% contain 48%;
       }
     }
 

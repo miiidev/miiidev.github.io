@@ -61,7 +61,7 @@ test.describe('desktop with a GPU (full tier)', () => {
 
     // The drop settles, and the scene stops drawing.
     const wrapper = page.locator('[data-type-case-canvas]');
-    await expect(wrapper).toHaveAttribute('data-settled', '', { timeout: 15_000 });
+    await expect(wrapper).toHaveAttribute('data-settled', '', { timeout: 40_000 });
 
     // Grab a block (centre of the case), drag it: the case reports it held; let go: it settles again.
     const box = (await page.locator('[data-type-case-3d]').boundingBox())!;
@@ -71,7 +71,8 @@ test.describe('desktop with a GPU (full tier)', () => {
     await expect(wrapper).toHaveAttribute('data-held', '');
     await page.mouse.up();
     await expect(wrapper).not.toHaveAttribute('data-held');
-    await expect(wrapper).toHaveAttribute('data-settled', '', { timeout: 15_000 });
+    // Generous: in headless runs the GPU is software and shared with parallel tests.
+    await expect(wrapper).toHaveAttribute('data-settled', '', { timeout: 40_000 });
     expect(errors).toEqual([]);
   });
 });

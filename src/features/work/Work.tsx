@@ -15,7 +15,7 @@ export default function Work() {
   const openProject = projects.find((p) => p.slug === route.slug) ?? null;
 
   return (
-    <section id="work" tabIndex={-1} aria-labelledby="work-heading" className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
+    <section id="work" tabIndex={-1} aria-labelledby="work-heading" className="mx-auto max-w-6xl px-5 pb-20 pt-10 sm:px-8">
       <SectionHeading section="work" />
       {projects.map((project) => (
         <Forme key={project.slug} project={project} isOpen={route.slug === project.slug} onOpen={open} />

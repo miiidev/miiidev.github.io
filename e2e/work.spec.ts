@@ -38,14 +38,19 @@ test('opens a proof: focus moves in, the address names it, the page holds still'
 
   // Visitor input does not scroll the page behind the proof (scripts still could; that is fine).
   // First let any glide from scrolling the button into view come to rest.
+  // Under load a glide can pause between samples, so require three steady readings in a row.
   let last = -1;
+  let steady = 0;
   await expect
-    .poll(async () => {
-      const now = await page.evaluate(() => scrollY);
-      const still = now === last;
-      last = now;
-      return still;
-    })
+    .poll(
+      async () => {
+        const now = await page.evaluate(() => scrollY);
+        steady = now === last ? steady + 1 : 0;
+        last = now;
+        return steady >= 3;
+      },
+      { intervals: [250], timeout: 10_000 },
+    )
     .toBe(true);
   const before = await page.evaluate(() => scrollY);
   await page.mouse.wheel(0, 1200);

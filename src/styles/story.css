@@ -1,8 +1,8 @@
 /* ── Story: the galley ────────────────────────────────────────────────────────
    A steel tray of set lines. Resting state: every slug locked against the rail, the rail inked.
    Where CSS scroll-driven animations exist and motion is allowed, each slug slides in from the
-   right and locks as it comes into view (slid off the stick into the galley), and the rail takes ink
-   as you read down the galley. */
+   right and locks as it comes into view (slid off the stick into the galley), and an ink slug rides
+   the rail to mark how far you have read. */
 .galley {
   position: relative;
   padding-left: 1.75rem;
@@ -16,19 +16,29 @@
   }
 }
 
-/* The galley's head: a short bar across the top of the rail. */
-.galley::before {
+/* The galley's head and foot: short bars across the ends of the rail, so it reads as a tray. */
+.galley::before,
+.galley::after {
   content: "";
   position: absolute;
-  top: 0;
   left: 0;
+  z-index: 1;
   width: 1.5rem;
   height: 5px;
   background: var(--color-lead);
 }
 
+.galley::before {
+  top: 0;
+}
+
+.galley::after {
+  bottom: 0;
+}
+
 @media (min-width: 40rem) {
-  .galley::before {
+  .galley::before,
+  .galley::after {
     width: 2.25rem;
   }
 }
@@ -38,16 +48,22 @@
   top: 0;
   bottom: 0;
   left: 0;
-  width: 5px;
-  overflow: clip;
+  width: 2px;
   background: var(--color-lead);
+  /* A size container, so the slug can travel the rail's height with a compositor-only translate. */
+  container-type: size;
 }
 
+/* The reader's place: an ink slug on the rail. At rest (finished) it sits at the foot. */
 .galley-ink {
+  --slug: 2.5rem;
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: var(--slug);
+  translate: 0 calc(100cqh - var(--slug));
   background: var(--color-ink);
-  transform-origin: 50% 0;
 }
 
 /* Lines are separated by thin leads, as in a galley. */
@@ -79,10 +95,10 @@
 
 @keyframes galley-ink {
   from {
-    scale: 1 0;
+    translate: 0 0;
   }
   to {
-    scale: 1 1;
+    translate: 0 calc(100cqh - var(--slug));
   }
 }
 

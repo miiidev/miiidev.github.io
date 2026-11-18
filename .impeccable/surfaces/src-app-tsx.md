@@ -42,6 +42,10 @@ The proof pull: a locked forme is inked by a roller pass and the sheet peels up 
 - Hero actions read "See the work" and "Get in touch" (clearer link names, from review) instead of "Pull the first proof" and "Talk"; the nav keeps the short label "Talk".
 - The LOCK spring is critically damped (no bounce): Impeccable's detector flags bounce and elastic easing.
 
+- Finish review (2026-11-18), applied: forme parts drop on the approach (no empty pinned chase); year and state follow the title (no eyebrows); stacked edges are heavier bottom rules, not hard offset shadows; the galley is a tray (head, foot, 2px lead rail) with an ink slug marking the reader's place instead of a full-height ink bar; the stick stays inside the phone gutter; hero and Work spacing tightened, larger still life.
+- Toolkit keeps a visible grouped skill list beside the case: required for accessible parity by the design spec (Toolkit section), not an addition.
+
 ## Unresolved
 - Exact tokens and faces are resolved in the build and recorded in DESIGN.md at finish.
-- Case-study text is drafted from READMEs until Ahmad replaces it.
+- Case-study text is drafted from READMEs until Ahmad replaces it; two typos in the Story data await Ahmad's correction.
+- FIRST VIEWPORT, awaiting Ahmad's confirmation: at 1440×900 the Work heading and rule show, but the first forme's chase sits just below the fold, because it is centred in its sticky pin (100dvh). Either confirm this as a deviation, or change the first forme's pin to align its chase to the top.

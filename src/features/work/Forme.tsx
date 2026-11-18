@@ -56,12 +56,12 @@ export default function Forme({ project, isOpen, onOpen }: FormeProps) {
         </div>
 
         <div className="proof-sheet" style={sheetStyle}>
-          <p className="tabular text-sm font-medium text-lead-soft">
-            {project.year} · {project.state}
-          </p>
-          <h3 id={titleId} className="forme-title part mt-2 text-3xl font-extrabold tracking-[-0.025em] sm:text-5xl">
+          <h3 id={titleId} className="forme-title part text-3xl font-extrabold tracking-[-0.025em] sm:text-5xl">
             {project.title}
           </h3>
+          <p className="tabular mt-2 text-sm font-medium text-lead-soft">
+            {project.year} · {project.state}
+          </p>
           <p className="mt-4 max-w-[46ch] text-lg leading-relaxed">{project.description}</p>
           <p className="forme-fact mt-6 font-display text-2xl font-bold text-ink">{project.keyFact}</p>
           <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm text-lead-soft">

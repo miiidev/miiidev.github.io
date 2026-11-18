@@ -10,22 +10,28 @@ const slugsSettled = (page: Page) =>
       }),
     );
 
-const inkScale = (page: Page) =>
-  page.locator('[data-galley-ink]').evaluate((el) => getComputedStyle(el).scale);
+/** How far down the rail the ink slug sits: 0 at the head, 1 at the foot. */
+const inkProgress = (page: Page) =>
+  page.locator('[data-galley-ink]').evaluate((el: HTMLElement) => {
+    const rail = el.parentElement!.getBoundingClientRect();
+    const slug = el.getBoundingClientRect();
+    return Math.round(((slug.top - rail.top) / (rail.height - slug.height)) * 100) / 100;
+  });
 
-test('every line locks against the rail once scrolled into view, and the rail ends fully inked', async ({ page }) => {
+test('every line locks against the rail once scrolled into view, and the ink slug ends at the foot of the rail', async ({ page }) => {
   await page.goto('/');
   const story = page.locator('#story');
   const { top, height } = await story.evaluate((el: HTMLElement) => ({ top: el.getBoundingClientRect().top + scrollY, height: el.offsetHeight }));
-  // With the galley centred on screen, the rail is about half inked: it tracks the reader.
+  // With the galley centred on screen, the ink slug is about halfway down: it tracks the reader.
   await page.locator('.galley').evaluate((g: HTMLElement) => {
     const box = g.getBoundingClientRect();
     scrollTo(0, box.top + scrollY + box.height / 2 - innerHeight / 2);
   });
-  await expect.poll(() => inkScale(page)).toMatch(/^1 0\.[2-8]\d*$/);
+  await expect.poll(() => inkProgress(page)).toBeGreaterThan(0.2);
+  expect(await inkProgress(page)).toBeLessThan(0.8);
   await page.evaluate((to) => scrollTo(0, to), top + height);
   await expect.poll(() => slugsSettled(page)).toBe(true);
-  await expect.poll(() => inkScale(page)).toMatch(/^(none|1( 1)?)$/);
+  await expect.poll(() => inkProgress(page)).toBe(1);
 });
 
 test('a line still below the fold waits off its mark (it has not been set yet)', async ({ page, isMobile }) => {
@@ -38,15 +44,15 @@ test('a line still below the fold waits off its mark (it has not been set yet)',
   }));
   expect(opacity).toBeLessThan(0.5);
   expect(translate).not.toBe('0px');
-  // ...and the rail has taken no ink yet.
-  expect(await inkScale(page)).toBe('1 0');
+  // ...and the ink slug still waits at the head of the rail.
+  expect(await inkProgress(page)).toBe(0);
 });
 
-test('reduced motion: every line set and the rail inked from the start', async ({ page }) => {
+test('reduced motion: every line set and the ink slug at the foot from the start', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   expect(await slugsSettled(page)).toBe(true);
-  expect(await inkScale(page)).toMatch(/^(none|1( 1)?)$/);
+  expect(await inkProgress(page)).toBe(1);
 });
 
 test.describe('narrowest phones (320px)', () => {
