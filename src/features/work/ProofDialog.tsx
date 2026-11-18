@@ -39,7 +39,11 @@ function useSwipeToClose(onClose: () => void) {
   return {
     onPointerDown: (e: ReactPointerEvent<HTMLElement>) => {
       drag.current = { y: e.clientY, t: performance.now() };
-      e.currentTarget.setPointerCapture?.(e.pointerId);
+      try {
+        e.currentTarget.setPointerCapture?.(e.pointerId);
+      } catch {
+        // A pointer already gone cannot be captured; the swipe still works over the handle.
+      }
     },
     onPointerMove: (e: ReactPointerEvent<HTMLElement>) => {
       if (drag.current) place(e.currentTarget, e.clientY - drag.current.y, true);

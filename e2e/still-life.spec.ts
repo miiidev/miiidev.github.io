@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { spoofHardwareGpu } from './helpers';
 
 const watchChunk = (page: import('@playwright/test').Page) => {
   const requested = { stillLife: false };
@@ -8,26 +9,6 @@ const watchChunk = (page: import('@playwright/test').Page) => {
   return requested;
 };
 
-/**
- * Headless Chromium renders WebGL in software (SwiftShader), which the site rightly treats as no
- * GPU (renderer name check). To exercise the 3D path, drop the performance-caveat flag and report
- * a hardware renderer name. Test-only.
- */
-const spoofHardwareGpu = (page: import('@playwright/test').Page) =>
-  page.addInitScript(() => {
-    const original = HTMLCanvasElement.prototype.getContext;
-    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, options?: Record<string, unknown>) {
-      const rest = { ...(options ?? {}) };
-      delete rest.failIfMajorPerformanceCaveat;
-      return original.call(this, type as '2d', rest);
-    } as typeof original;
-    // ...and report a hardware renderer name instead of SwiftShader.
-    const UNMASKED_RENDERER_WEBGL = 0x9246;
-    const getParameter = WebGL2RenderingContext.prototype.getParameter;
-    WebGL2RenderingContext.prototype.getParameter = function (this: WebGL2RenderingContext, p: number) {
-      return p === UNMASKED_RENDERER_WEBGL ? 'ANGLE (Test GPU, spoofed for e2e)' : getParameter.call(this, p);
-    };
-  });
 
 test.describe('desktop with a software renderer (no usable GPU)', () => {
   test.skip(({ isMobile }) => isMobile, 'desktop only');

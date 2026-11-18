@@ -21,7 +21,7 @@ A fresh-codebase, full-motion portfolio (cinematic scroll scenes plus tactile in
 |---|---|
 | Starting point | New codebase; old components, CSS and plans discarded |
 | Data | Preserved: `src/data.ts`, photo + avatar, project screenshots |
-| Stack | React + Vite + TypeScript + Tailwind + Framer Motion; React Three Fiber for 3D; Rapier physics for the type-case toy |
+| Stack | React + Vite + TypeScript + Tailwind + Framer Motion; React Three Fiber for 3D; cannon-es physics for the type-case toy |
 | Concept (pinned) | Assembly |
 | Motion (pinned) | Full: cinematic + interactive, including 3D |
 | World (chosen) | The Composing Room |
@@ -113,7 +113,7 @@ As built (phase 3b):
 - **Hero still life** (`src/three/`): a steel composing stick holding cast sorts of the handle "miiidev", mirrored as real type and face-inked in the page's exact `--color-ink` (unlit faces). Sorts drop and lock with the same critically damped curve as the 2D line, the sliding knee justifies, the faces ink as the roller position passes. Pointer parallax tilt; hovered sorts lift; cursor shows "grab". Sits beside the bio on wide screens; the name stays in the DOM.
 - **Gate:** full tier and at least 64rem wide. Full tier now requires WebGL2 on **real graphics hardware**: software rasterisers (SwiftShader, llvmpipe, Microsoft Basic Render) count as no WebGL, so machines without a usable GPU get the flat tier instead of a CPU-bound canvas.
 - **Loading:** React Three Fiber + three, one lazy chunk (~246 kB gzip, larger than the first estimate because Fiber imports the whole three namespace), requested only when the gate passes; its slot is reserved at first render (no layout shift). Lit by a procedural RoomEnvironment (no downloads). Renders on demand (frames only while something moves; pointer movement wakes it) and only while on screen, on the default (not high-performance) GPU; per-frame sequence steps are capped so a shader-compile stall delays the animation rather than skipping it. WebGL or chunk failure leaves the slot empty.
-- **Toolkit (phase 6):** 3D type case with Rapier physics, same gate and loading rules.
+- **Toolkit (phase 6), as built:** 3D type case with **cannon-es** physics instead of Rapier (pure JS, ~26 kB gzip for the case chunk vs ~600–700 kB for Rapier's WASM). Skill blocks drop in on first sight, tumble and stack; grab one (a pivot constraint to an invisible hand following the pointer) and let go to throw it. Same gate (full tier, wide screen) and loading rules; three + Fiber are a shared chunk with the hero. Elsewhere a draggable 2D case (blocks spring back), still under reduced motion; the skill list is always shown beside it.
 
 ## Performance Budget
 

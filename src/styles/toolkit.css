@@ -1,0 +1,77 @@
+/* ── Toolkit: the type case ───────────────────────────────────────────────────
+   A steel case with a compartment per domain and a block per skill. 2D blocks can be dragged and
+   spring back on release (LOCK easing); the 3D case (full tier) has real physics. */
+.type-case {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border: 3px solid var(--color-lead);
+  background: var(--color-ground-deep);
+}
+
+.case-compartment {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 5.5rem;
+  padding: 12px;
+  border: 1px solid var(--color-lead);
+  background: var(--color-ground);
+  box-shadow: inset 0 2px 4px rgb(35 38 42 / 0.25);
+}
+
+.case-block {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border: 1px solid var(--color-lead);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+  box-shadow: 0 2px 0 var(--color-lead);
+  user-select: none;
+  transition: translate var(--lock-dur) var(--lock-ease);
+}
+
+.type-case[data-mode="drag"] .case-block {
+  cursor: grab;
+  /* Touch: vertical swipes still scroll the page; sideways drags move the block. */
+  touch-action: pan-y;
+}
+
+@media (pointer: fine) {
+  .type-case[data-mode="drag"] .case-block {
+    touch-action: none;
+  }
+}
+
+/* Held: follows the pointer exactly, lifted a little. */
+.case-block[data-held] {
+  position: relative;
+  z-index: 2;
+  cursor: grabbing;
+  transition: none;
+  box-shadow: 0 10px 18px -8px rgb(35 38 42 / 0.55);
+}
+
+.type-case-3d-slot {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-block {
+    transition: none;
+  }
+}
+
+.type-case-3d {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+}

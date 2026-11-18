@@ -3,6 +3,7 @@
 @import "./styles/hero.css";
 @import "./styles/work.css";
 @import "./styles/story.css";
+@import "./styles/toolkit.css";
 
 /* The Composing Room. Contrast pairs are verified in src/lib/color.test.ts. */
 @theme {

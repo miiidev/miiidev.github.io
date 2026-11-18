@@ -1,51 +1,22 @@
-import { useEffect, useRef, useState, type RefObject } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { Canvas, invalidate } from '@react-three/fiber';
-import { PMREMGenerator } from 'three';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { toSorts } from '../press/sorts';
 import type { HeroTimeline } from '../features/hero/timeline';
 import { GLYPH_FONT, makeGlyph, type Glyph } from './glyphs';
 import Stick from './Stick';
-
-const FONT_TIMEOUT_MS = 3000;
+import { bakeRoomEnvironment, useFontReady, useOnScreen } from './scene';
 
 interface StillLifeProps {
   text: string;
   timeline: HeroTimeline;
 }
 
-/** Faces need the real font: wait for it (at most a few seconds, then use whatever is there). */
+/** Faces need the real font: build them once it has loaded (or after the timeout). */
 function useGlyphs(text: string): Glyph[] | null {
-  const [glyphs, setGlyphs] = useState<Glyph[] | null>(null);
-  useEffect(() => {
-    let alive = true;
-    let made: Glyph[] = [];
-    const build = () => {
-      if (!alive) return;
-      made = toSorts(text).flat().map(makeGlyph);
-      setGlyphs(made);
-    };
-    const timeout = new Promise((resolve) => setTimeout(resolve, FONT_TIMEOUT_MS));
-    Promise.race([document.fonts.load(GLYPH_FONT), timeout]).then(build, build);
-    return () => {
-      alive = false;
-      made.forEach((g) => g.texture.dispose());
-    };
-  }, [text]);
+  const ready = useFontReady(GLYPH_FONT);
+  const glyphs = useMemo(() => (ready ? toSorts(text).flat().map(makeGlyph) : null), [ready, text]);
+  useEffect(() => () => glyphs?.forEach((g) => g.texture.dispose()), [glyphs]);
   return glyphs;
-}
-
-/** Renders only while on screen: a hidden canvas costs nothing. */
-function useOnScreen(ref: RefObject<HTMLElement | null>): boolean {
-  const [onScreen, setOnScreen] = useState(true);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(([entry]) => setOnScreen(entry?.isIntersecting ?? false));
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [ref]);
-  return onScreen;
 }
 
 /**
@@ -57,7 +28,7 @@ export default function StillLife({ text, timeline }: StillLifeProps) {
   const wrapper = useRef<HTMLDivElement>(null);
   const pointerInside = useRef(false);
   const glyphs = useGlyphs(text);
-  const onScreen = useOnScreen(wrapper);
+  const onScreen = useOnScreen(wrapper).now;
 
   return (
     <div ref={wrapper} aria-hidden="true" data-still-life className="still-life">
@@ -75,13 +46,7 @@ export default function StillLife({ text, timeline }: StillLifeProps) {
           pointerInside.current = false;
           invalidate();
         }}
-        onCreated={({ gl, scene }) => {
-          const pmrem = new PMREMGenerator(gl);
-          const room = new RoomEnvironment();
-          scene.environment = pmrem.fromScene(room, 0.04).texture;
-          room.dispose();
-          pmrem.dispose();
-        }}
+        onCreated={({ gl, scene }) => bakeRoomEnvironment(gl, scene)}
       >
         <ambientLight intensity={0.25} />
         <directionalLight position={[2.5, 5, 3]} intensity={1.6} />

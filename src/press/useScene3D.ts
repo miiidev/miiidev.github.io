@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react';
-import { useTier } from '../../press/tier';
-import { shouldRenderStillLife } from '../../three/layout';
+import { useTier } from './tier';
+import { shouldRenderStillLife } from '../three/layout';
 
 const WIDE = '(min-width: 64rem)';
 
@@ -10,8 +10,8 @@ const subscribeWide = (cb: () => void) => {
   return () => list.removeEventListener?.('change', cb);
 };
 
-/** Whether the hero shows its 3D still life: full tier on a wide screen. Live, shared by layout and art. */
-export function useStillLife(): boolean {
+/** Whether 3D scenes render: full tier on a wide screen. Live; shared by the hero and the toolkit. */
+export function useScene3D(): boolean {
   const tier = useTier();
   const wide = useSyncExternalStore(subscribeWide, () => window.matchMedia(WIDE).matches, () => false);
   return shouldRenderStillLife(tier, wide);

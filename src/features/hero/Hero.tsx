@@ -1,7 +1,7 @@
 import { personalInfo } from '../../data';
 import ComposingStick from './ComposingStick';
 import HeroArt from './HeroArt';
-import { useStillLife } from './useStillLife';
+import { useScene3D } from '../../press/useScene3D';
 
 const action =
   'inline-flex min-h-11 items-center px-5 text-base font-semibold transition-colors duration-150';
@@ -12,7 +12,7 @@ const action =
  */
 export default function Hero() {
   // Two columns only when the still life is there; otherwise the text keeps the full width.
-  const withArt = useStillLife();
+  const withArt = useScene3D();
   return (
     <header id="hero" tabIndex={-1} className="mx-auto max-w-6xl overflow-x-clip px-5 pb-12 pt-14 sm:px-8 md:pb-24 md:pt-24">
       <ComposingStick text={personalInfo.name} />

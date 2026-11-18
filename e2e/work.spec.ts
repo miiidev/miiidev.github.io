@@ -37,6 +37,16 @@ test('opens a proof: focus moves in, the address names it, the page holds still'
   await expect(page.getByRole('heading', { level: 2, name: 'rikugan' })).toBeVisible();
 
   // Visitor input does not scroll the page behind the proof (scripts still could; that is fine).
+  // First let any glide from scrolling the button into view come to rest.
+  let last = -1;
+  await expect
+    .poll(async () => {
+      const now = await page.evaluate(() => scrollY);
+      const still = now === last;
+      last = now;
+      return still;
+    })
+    .toBe(true);
   const before = await page.evaluate(() => scrollY);
   await page.mouse.wheel(0, 1200);
   await page.waitForTimeout(400);
