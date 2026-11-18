@@ -1,0 +1,70 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+/* The résumé: outside the world. Plain, printable, no motion. */
+@layer base {
+  html {
+    background-color: var(--color-ground);
+    color: var(--color-lead);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-mark);
+    outline-offset: 3px;
+  }
+}
+
+@page {
+  margin: 14mm 16mm;
+}
+
+@media print {
+  html {
+    background: #fff;
+    color: #000;
+    font-size: 9.5pt;
+  }
+
+  .resume-sheet {
+    background: #fff !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+  }
+
+  .resume-section,
+  .resume-entry {
+    break-inside: avoid;
+  }
+
+  /* Tighter rhythm on paper: the whole résumé fits one A4 page. */
+  .resume-section {
+    margin-top: 0.9rem !important;
+    padding-top: 0.5rem !important;
+  }
+
+  .resume-section > div {
+    margin-top: 0.4rem !important;
+    gap: 0.6rem !important;
+  }
+
+  a {
+    color: inherit !important;
+  }
+}

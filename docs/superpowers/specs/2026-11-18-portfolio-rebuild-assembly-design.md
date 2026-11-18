@@ -106,6 +106,8 @@ Per project, desktop pinned scene (~150vh):
 
 ### Contact
 - Job ticket form; fields lock into place once. Primary action has a firm press (no magnetic gimmick unless it fits the world). On send: the ticket is stamped (vermillion mark) and filed.
+- As built (phase 7): a proof-paper ticket dated today, three ruled fields (name, reply email, the job) with visible labels; validated on send (marks tied to their fields, focus to the first); posted as JSON to Formspree with a hidden honeypot (Formspree discards filled ones), a 15 s timeout; server wording never shown. A hint states the message minimum up front; editing a field clears its mark. Sending disables Send (and is announced); filed locks the fields, stamps FILED, thanks the visitor by name and moves focus to "Write another"; a failure keeps the words and offers the email. Recommended in the Formspree dashboard: spam filtering on, submissions restricted to miiidev.github.io. Direct lines (email, GitHub, WhatsApp, Résumé) beside it. Validation is hand-written (three fields; no schema library for ~1 kB of rules).
+- `/resume/`: a second Vite page sharing the colour tokens (`src/styles/tokens.css`) and data, no motion, no world. One column on proof paper on screen; prints (or saves as PDF) to a single white A4 page without its buttons.
 
 ## 3D Plan
 

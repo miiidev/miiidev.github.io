@@ -6,6 +6,10 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   base: '/',
   build: {
+    // Two pages: the portfolio, and the plain résumé at /resume/.
+    rolldownOptions: {
+      input: { main: 'index.html', resume: 'resume/index.html' },
+    },
     // The 3D still life is one lazy chunk (~250 kB gzip) loaded only on capable desktops; the
     // initial bundle stays well under budget (checked in the e2e and build output).
     chunkSizeWarningLimit: 1000,
@@ -22,6 +26,7 @@ export default defineConfig({
         'src/**/*.test.{ts,tsx}',
         'src/test/**',
         'src/main.tsx',
+        'src/resume/main.tsx',
         'src/press/motionFeatures.ts',
         'src/three/StillLife.tsx',
         'src/three/Stick.tsx',

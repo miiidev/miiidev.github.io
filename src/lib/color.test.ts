@@ -21,8 +21,8 @@ describe('contrastRatio', () => {
   });
 });
 
-describe('design tokens (read from src/index.css)', () => {
-  const css = readFileSync(resolve(process.cwd(), 'src/index.css'), 'utf8');
+describe('design tokens (read from src/styles/tokens.css)', () => {
+  const css = readFileSync(resolve(process.cwd(), 'src/styles/tokens.css'), 'utf8');
   const t = readColorTokens(css);
 
   const text: [string, string, string][] = [

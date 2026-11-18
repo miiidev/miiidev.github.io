@@ -4,31 +4,9 @@
 @import "./styles/work.css";
 @import "./styles/story.css";
 @import "./styles/toolkit.css";
+@import "./styles/contact.css";
 
-/* The Composing Room. Contrast pairs are verified in src/lib/color.test.ts. */
-@theme {
-  --color-ground: #c7cbcf;      /* steel galley */
-  --color-ground-deep: #b6bbc0; /* galley bed, recessed areas */
-  --color-paper: #f1f2f0;       /* proof paper */
-  --color-lead: #23262a;        /* type metal: body text, rules */
-  --color-lead-soft: #4a4f55;   /* secondary text */
-  --color-rule: #8d9399;        /* decorative hairlines only, never text */
-  --color-ink: #1e3bd6;         /* ultramarine press ink: impressions, links */
-  --color-ink-deep: #1630a8;    /* pressed / hover ink */
-  --color-mark: #c8321c;        /* vermillion proofreader's marks: focus, states */
-  --color-mark-text: #9c2412;   /* vermillion when it must be read as text */
-
-  --font-display: "Bricolage Grotesque Variable", "Libre Franklin Variable", sans-serif;
-  --font-sans: "Libre Franklin Variable", ui-sans-serif, system-ui, sans-serif;
-
-  --ease-press: cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* LOCK spring defaults; src/press/lockEasing.ts replaces them with the compiled spring at startup. */
-:root {
-  --lock-ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --lock-dur: 500ms;
-}
+@import "./styles/tokens.css";
 
 @layer base {
   html {
@@ -84,8 +62,4 @@
   p {
     text-wrap: pretty;
   }
-}
-
-@utility tabular {
-  font-variant-numeric: tabular-nums;
 }
