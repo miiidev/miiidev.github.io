@@ -31,3 +31,8 @@ docs/superpowers/plans/2026-08-16-portfolio-standout.md
 
 # Brainstorm visual-companion sessions
 .superpowers/brainstorm/
+
+# Test output
+coverage
+test-results
+playwright-report

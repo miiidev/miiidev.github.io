@@ -149,7 +149,7 @@ export const projects: Project[] = [
     tags: ["React", "Tailwind", "Python", "TypeScript"],
     repo: "https://github.com/miiidev/autoteambuild",
     demo: "https://autoteambuild.my",
-    image: "/assets/projects/autoteambuild.png"
+    image: "/assets/projects/autoteambuild.webp"
   },
   {
     id: 2,
@@ -157,7 +157,7 @@ export const projects: Project[] = [
     description: "Local, offline deepfake video detection tool.",
     tags: ["React", "Tailwind", "Python", "TypeScript", "PyTorch"],
     repo: "https://github.com/miiidev/rikugan",
-    image: "/assets/projects/rikugan.png"
+    image: "/assets/projects/rikugan.webp"
   },
   {
     id: 3,
@@ -166,6 +166,6 @@ export const projects: Project[] = [
     tags: ["JavaScript", "HTML", "CSS"],
     repo: "https://github.com/miiidev/LAWCATOR",
     demo: "https://lawcator.vercel.app",
-    image: "/assets/projects/lawcator.png"
+    image: "/assets/projects/lawcator.webp"
   },
 ];

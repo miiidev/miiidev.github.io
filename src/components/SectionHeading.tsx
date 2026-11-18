@@ -1,11 +1,14 @@
+import { getSection, type SectionId } from '../lib/sections';
+
 interface SectionHeadingProps {
-  children: string;
+  section: Exclude<SectionId, 'hero'>;
 }
 
-export default function SectionHeading({ children }: SectionHeadingProps) {
+/** A section's h2. Phase 2 sets it letter by letter; the real text is always the accessible name. */
+export default function SectionHeading({ section }: SectionHeadingProps) {
   return (
-    <div className="mb-6">
-      <p className="font-mono text-[10px] font-bold tracking-[0.18em] text-dim uppercase mb-2">// {children}</p>
-    </div>
+    <h2 id={`${section}-heading`} className="mb-10 text-[clamp(2.25rem,5vw,3.75rem)] font-extrabold leading-[0.95] tracking-[-0.03em] text-lead">
+      {getSection(section).title}
+    </h2>
   );
 }
