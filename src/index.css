@@ -367,3 +367,24 @@
     color: var(--color-ink) !important;
   }
 }
+
+/* ── Hero: 3D still life (full tier, wide screens) ───────────────────────────
+   The slot is reserved at first render (fixed aspect), so the lazy canvas never shifts layout. */
+.still-life-slot {
+  position: relative;
+  aspect-ratio: 5 / 4;
+  width: 100%;
+  margin-top: 1.5rem;
+}
+
+.still-life {
+  position: absolute;
+  inset: 0;
+  animation: still-life-in 600ms var(--ease-press) backwards;
+}
+
+@keyframes still-life-in {
+  from {
+    opacity: 0;
+  }
+}

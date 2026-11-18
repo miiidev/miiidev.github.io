@@ -76,6 +76,8 @@ test.describe('desktop cursor', () => {
 
   test('follows the mouse and becomes a caret over links', async ({ page }) => {
     await page.goto('/');
+    // Measure the link only after the web fonts swap in, or it moves out from under the mouse.
+    await page.evaluate(() => document.fonts.ready);
     const cursor = page.locator('.press-cursor');
     await expect(cursor).toHaveAttribute('data-visible', 'false');
 

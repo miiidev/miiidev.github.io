@@ -42,6 +42,8 @@ export interface AchievementItem {
 
 export interface PersonalInfo {
   name: string;
+  /** Short handle, used where the name would be too long (the 3D still life). */
+  handle: string;
   role: string;
   bio: string;
   /** Short line under the hero actions, e.g. study status or availability. */
@@ -58,6 +60,7 @@ export interface PersonalInfo {
 
 export const personalInfo: PersonalInfo = {
   name: "Ahmad Syahmi",
+  handle: "miiidev",
   role: "Software & AI Developer",
   bio: "I build AI-powered and security-focused applications, focusing on machine learning, computer vision, and real-time systems that solve practical problems.",
   status: "CS @ IIUM · graduating 2030",
