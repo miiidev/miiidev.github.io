@@ -44,6 +44,8 @@ export interface PersonalInfo {
   name: string;
   role: string;
   bio: string;
+  /** Short line under the hero actions, e.g. study status or availability. */
+  status: string;
   location: string;
   socials: {
     github: string;
@@ -58,6 +60,7 @@ export const personalInfo: PersonalInfo = {
   name: "Ahmad Syahmi",
   role: "Software & AI Developer",
   bio: "I build AI-powered and security-focused applications, focusing on machine learning, computer vision, and real-time systems that solve practical problems.",
+  status: "CS @ IIUM · graduating 2030",
   location: "Malaysia",
   socials: {
     github: "https://github.com/miiidev",

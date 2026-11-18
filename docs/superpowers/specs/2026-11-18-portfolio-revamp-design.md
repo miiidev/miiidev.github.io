@@ -1,7 +1,7 @@
 # Portfolio Revamp — miiidev.github.io
 
 Date: 2026-11-18
-Status: Draft (all decisions made; pending user review)
+Status: **Superseded** by `2026-11-18-portfolio-rebuild-assembly-design.md` (user chose to start from scratch with a full-motion "Assembly" direction).
 
 ## Revision History
 
