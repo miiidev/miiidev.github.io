@@ -36,6 +36,12 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 ## Memorable moment
 The proof pull: a locked forme is inked by a roller pass and the sheet peels up into the case study.
 
+## Build notes (agreed deviations from the contract)
+- Hero sorts are set upright and readable, not mirrored: PRODUCT.md requires content readable without waiting. The type-to-print story is carried by drop, justify (sliding knee) and an ink roller pass instead. Mirrored type appears only in the 3D still life (phase 3b).
+- The stick hugs the line (stacked words on phones, one line from tablet up) instead of running full width; the name is set at clamp(3rem, 9vw, 6rem) because the craft floor caps display type at 6rem.
+- Hero actions read "See the work" and "Get in touch" (clearer link names, from review) instead of "Pull the first proof" and "Talk"; the nav keeps the short label "Talk".
+- The LOCK spring is critically damped (no bounce): Impeccable's detector flags bounce and elastic easing.
+
 ## Unresolved
 - Exact tokens and faces are resolved in the build and recorded in DESIGN.md at finish.
 - Case-study text is drafted from READMEs until Ahmad replaces it.
