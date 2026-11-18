@@ -132,7 +132,8 @@
 }
 
 @supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
+  /* screen only: formes never scrolled to must not print half-set. */
+  @media screen and (prefers-reduced-motion: no-preference) {
     /* Wide, tall-enough screens: pin each forme for a stretch of scroll and play the whole job on one
        timeline. Shorter screens could not show the whole pinned forme, so they use the per-part path. */
     @media (min-width: 64rem) and (min-height: 44rem) {

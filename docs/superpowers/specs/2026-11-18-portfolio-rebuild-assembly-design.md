@@ -97,7 +97,7 @@ Per project, desktop pinned scene (~150vh):
 - Mobile: no pinning; each forme inks and pulls once as it enters view; proof opens as a full-screen sheet with swipe-down. Reduced: static proofs; open with a fade.
 
 ### Story
-- Lines set into a galley as you scroll (drop, lock). Mobile same (transforms only). Reduced static.
+- Lines set into a galley as you scroll: as built, each slides in from the right (slid off the stick into the galley) and locks against the rail, which takes ink at the reader's position. Mobile same (transforms only). Reduced static.
 
 ### Toolkit (main interactive moment)
 - A 3D type case: skills are sorts you can pick up, toss, and drop into a composing stick to "set" a word (Rapier physics, React Three Fiber). Lazy-loaded near the section; paused off-screen.

@@ -1,0 +1,98 @@
+/* ── Story: the galley ────────────────────────────────────────────────────────
+   A steel tray of set lines. Resting state: every slug locked against the rail, the rail inked.
+   Where CSS scroll-driven animations exist and motion is allowed, each slug slides in from the
+   right and locks as it comes into view (slid off the stick into the galley), and the rail takes ink
+   as you read down the galley. */
+.galley {
+  position: relative;
+  padding-left: 1.75rem;
+  /* Lines start off to the right before they are set: never let that widen the page. */
+  overflow-x: clip;
+}
+
+@media (min-width: 40rem) {
+  .galley {
+    padding-left: 2.5rem;
+  }
+}
+
+/* The galley's head: a short bar across the top of the rail. */
+.galley::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1.5rem;
+  height: 5px;
+  background: var(--color-lead);
+}
+
+@media (min-width: 40rem) {
+  .galley::before {
+    width: 2.25rem;
+  }
+}
+
+.galley-rail {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 5px;
+  overflow: clip;
+  background: var(--color-lead);
+}
+
+.galley-ink {
+  position: absolute;
+  inset: 0;
+  background: var(--color-ink);
+  transform-origin: 50% 0;
+}
+
+/* Lines are separated by thin leads, as in a galley. */
+.slug {
+  border-top: 1px solid var(--color-rule);
+}
+
+@supports (animation-timeline: view()) {
+  /* screen only: lines never scrolled to must not print faded. */
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .galley {
+      view-timeline: --galley block;
+    }
+
+    .galley-ink {
+      animation: galley-ink linear both;
+      animation-timeline: --galley;
+      /* The ink's lower edge follows the middle of the screen: it marks how far the reader has got. */
+      animation-range: cover 50vh cover calc(100% - 50vh);
+    }
+
+    .slug {
+      animation: slug-set linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 75%;
+    }
+  }
+}
+
+@keyframes galley-ink {
+  from {
+    scale: 1 0;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+
+@keyframes slug-set {
+  from {
+    opacity: 0.01;
+    translate: 2.5rem 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
