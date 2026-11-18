@@ -90,7 +90,14 @@ export function useSmoothScroll(): void {
     const heightWatch = new ResizeObserver(() => lenis.resize());
     heightWatch.observe(document.body);
 
+    // A modal (a proof) holds the page still: stop gliding while it is open.
+    const onLock = (e: Event) => ((e as CustomEvent<boolean>).detail ? lenis.stop() : lenis.start());
+    window.addEventListener('press:scroll-lock', onLock);
+    // A deep-linked proof opens before this listener exists: honour it now.
+    if (document.querySelector('dialog[open]')) lenis.stop();
+
     return () => {
+      window.removeEventListener('press:scroll-lock', onLock);
       heightWatch.disconnect();
       document.removeEventListener('click', onClick);
       cancelAnimationFrame(frame);

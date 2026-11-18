@@ -53,22 +53,15 @@ describe('App (phase 1: content complete before motion)', () => {
     expect(within(hero).getByRole('link', { name: 'Get in touch' })).toHaveAttribute('href', '#contact');
   });
 
-  it('work lists every project with its screenshot and links', () => {
+  it('work sets every project with its screenshot and a way into its proof', () => {
     render(<App />);
     const work = document.getElementById('work')!;
     for (const p of projects) {
       const heading = within(work).getByRole('heading', { level: 3, name: p.title });
-      const article = heading.closest('article')!;
-      expect(within(article).getByText(p.description)).toBeInTheDocument();
-      expect(within(article).getByRole('img', { name: `${p.title} screenshot` })).toHaveAttribute('src', asset(p.image!));
-      if (p.repo) {
-        const name = `Source code for ${p.title}, opens in a new tab`;
-        expect(within(article).getByRole('link', { name })).toHaveAttribute('href', p.repo);
-      }
-      if (p.demo) {
-        const name = `Live site for ${p.title}, opens in a new tab`;
-        expect(within(article).getByRole('link', { name })).toHaveAttribute('href', p.demo);
-      }
+      const forme = heading.closest('article')!;
+      expect(within(forme).getByText(p.description)).toBeInTheDocument();
+      expect(within(forme).getByRole('img', { name: `${p.title} screenshot` })).toHaveAttribute('src', asset(p.image!));
+      expect(within(forme).getByRole('button', { name: `Read the proof: ${p.title}` })).toBeInTheDocument();
     }
   });
 

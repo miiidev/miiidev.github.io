@@ -1,11 +1,31 @@
+/** live: a public site you can open · offline tool: installs and runs locally · archived: no longer maintained. */
+export type ProjectState = 'live' | 'offline tool' | 'archived';
+
+export interface CaseStudy {
+  problem: string;
+  approach: string;
+  result: string;
+  /** What it does not do, left standing (the ice-press raise). */
+  limits: string;
+  /** Ahmad's role; omitted until confirmed, never guessed. */
+  role?: string;
+}
+
 export interface Project {
   id: string | number;
+  /** URL-safe id for the proof's address (#work/<slug>). */
+  slug: string;
   title: string;
   description: string;
+  year: string;
+  state: ProjectState;
+  /** One fact the project's scene sets in type: a number or a mechanism, never a made-up metric. */
+  keyFact: string;
   tags: string[];
   repo?: string;
   demo?: string;
   image?: string;
+  caseStudy: CaseStudy;
 }
 
 export interface Skill {
@@ -144,31 +164,65 @@ export const githubFallback = {
   lastPush: null,
 };
 
+/*
+ * Case studies DRAFTED on 2026-11-18 from each project's GitHub README (facts stated there only).
+ * To review: problem/approach/result wording, add `role`, and any real result numbers.
+ */
 export const projects: Project[] = [
   {
     id: 1,
+    slug: "autoteambuild",
     title: "autoteambuild",
     description: "Pokémon VGC team builder with RL-powered optimization.",
+    year: "2026",
+    state: "live",
+    keyFact: "MaskablePPO agent on a Gymnasium environment",
     tags: ["React", "Tailwind", "Python", "TypeScript"],
     repo: "https://github.com/miiidev/autoteambuild",
     demo: "https://autoteambuild.my",
-    image: "/assets/projects/autoteambuild.webp"
+    image: "/assets/projects/autoteambuild.webp",
+    caseStudy: {
+      problem: "Building a competitive VGC team means weighing hundreds of species and matchups against a metagame that keeps shifting.",
+      approach: "A React and TypeScript front end with an optimizer, evaluator and advisor, backed by a FastAPI optimization endpoint that trains a reinforcement-learning agent (MaskablePPO) on a custom Gymnasium environment.",
+      result: "A live team builder that draws on current usage stats from the Champions Battle Data API.",
+      limits: "Suggestions follow the usage stats it fetches from the Champions Battle Data API, so they are only as current as that data.",
+    },
   },
   {
     id: 2,
+    slug: "rikugan",
     title: "rikugan",
     description: "Local, offline deepfake video detection tool.",
+    year: "2026",
+    state: "offline tool",
+    keyFact: "3 independent forensic signals",
     tags: ["React", "Tailwind", "Python", "TypeScript", "PyTorch"],
     repo: "https://github.com/miiidev/rikugan",
-    image: "/assets/projects/rikugan.webp"
+    image: "/assets/projects/rikugan.webp",
+    caseStudy: {
+      problem: "Checking a video for manipulation usually means uploading it and trusting a score nobody explains.",
+      approach: "Runs locally, with no cloud upload. An EfficientNet-V2 classifier with Grad-CAM heatmaps and per-region scoring across six facial zones, forensic artifact checks (skin texture, face-swap seams, highlights, noise) and rPPG pulse analysis are fused into one weighted score.",
+      result: "A pip-installable tool that produces heatmap overlays, per-region breakdowns and a PDF report, with every signal and threshold disclosed.",
+      limits: "Needs a one-time model-weights download. Videos up to 3 minutes and 500 MB. No single signal is definitive; the score reflects agreement between them.",
+    },
   },
   {
     id: 3,
+    slug: "lawcator",
     title: "LAWCATOR",
     description: "A lightweight static web application for discovering lawyers and law firms in Malaysia.",
+    year: "2026",
+    state: "live",
+    keyFact: "Fuzzy search and a map, no backend",
     tags: ["JavaScript", "HTML", "CSS"],
     repo: "https://github.com/miiidev/LAWCATOR",
     demo: "https://lawcator.vercel.app",
-    image: "/assets/projects/lawcator.webp"
+    image: "/assets/projects/lawcator.webp",
+    caseStudy: {
+      problem: "Discovering lawyers and law firms in Malaysia by name, firm, speciality or location, in one place.",
+      approach: "A static site that loads JSON datasets in the browser, with Fuse.js fuzzy search and an interactive map of lawyers and firms.",
+      result: "Searchable lawyer profiles and firm listings that host anywhere static, deployed on Vercel.",
+      limits: "Listings are only as current as the bundled JSON data; there is no backend to update them.",
+    },
   },
 ];

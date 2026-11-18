@@ -66,7 +66,10 @@ test('setting headings causes no layout shift', async ({ page }) => {
     await expect(heading).not.toHaveAttribute('data-state', 'armed');
   }
   // Let the last lock spring finish before reading the total.
-  await expect.poll(() => page.evaluate(() => document.getAnimations().length)).toBe(0);
+  // Time-based animations only: scroll-driven ones (Work) always count as running.
+  await expect
+    .poll(() => page.evaluate(() => document.getAnimations().filter((a) => a.timeline instanceof DocumentTimeline).length))
+    .toBe(0);
   const cls = await page.evaluate(() => (window as unknown as { __cls: number }).__cls);
   expect(cls).toBeLessThan(0.05);
 });

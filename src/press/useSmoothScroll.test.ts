@@ -8,6 +8,8 @@ const lenis = vi.hoisted(() => ({
   destroyed: 0,
   raf: vi.fn(),
   scrollTo: vi.fn<(target: number, options: ScrollOptions) => void>(),
+  stop: vi.fn(),
+  start: vi.fn(),
 }));
 
 vi.mock('lenis', () => ({
@@ -17,6 +19,8 @@ vi.mock('lenis', () => ({
     }
     raf = lenis.raf;
     scrollTo = lenis.scrollTo;
+    stop = lenis.stop;
+    start = lenis.start;
     resize() {}
     destroy() {
       lenis.destroyed += 1;
@@ -45,6 +49,8 @@ describe('useSmoothScroll', () => {
     lenis.destroyed = 0;
     lenis.raf.mockClear();
     lenis.scrollTo.mockClear();
+    lenis.stop.mockClear();
+    lenis.start.mockClear();
     document.body.innerHTML = '';
   });
 
@@ -97,6 +103,22 @@ describe('useSmoothScroll', () => {
     expect(lenis.scrollTo).not.toHaveBeenCalled();
     expect(external.defaultPrevented).toBe(false);
     expect(newTab.defaultPrevented).toBe(false);
+  });
+
+  it('stops gliding while a modal locks the page, and resumes after', () => {
+    mockMedia(desktop);
+    renderHook(() => useSmoothScroll());
+    window.dispatchEvent(new CustomEvent('press:scroll-lock', { detail: true }));
+    expect(lenis.stop).toHaveBeenCalled();
+    window.dispatchEvent(new CustomEvent('press:scroll-lock', { detail: false }));
+    expect(lenis.start).toHaveBeenCalled();
+  });
+
+  it('starts paused when a proof is already open (a deep link opens it first)', () => {
+    mockMedia(desktop);
+    document.body.innerHTML += '<dialog open></dialog>';
+    renderHook(() => useSmoothScroll());
+    expect(lenis.stop).toHaveBeenCalled();
   });
 
   it('does nothing on touch devices', () => {

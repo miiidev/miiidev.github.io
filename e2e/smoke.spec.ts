@@ -86,7 +86,8 @@ test('self-hosts its faces (no third-party font requests)', async ({ page }) => 
 });
 
 test('project screenshots load', async ({ page }) => {
-  const shots = page.locator('#work img');
+  // The named screenshots (the greyed ink-cover copies are decorative duplicates).
+  const shots = page.locator('#work img[alt$="screenshot"]');
   await expect(shots).toHaveCount(3);
   for (const shot of await shots.all()) {
     await shot.scrollIntoViewIfNeeded();

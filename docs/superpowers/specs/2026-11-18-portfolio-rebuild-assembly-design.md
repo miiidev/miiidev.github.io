@@ -9,6 +9,7 @@ Supersedes: `2026-11-18-portfolio-revamp-design.md` ("Inference") and its phase 
 - Rev 1: Assembly concept, full motion, dark base + safety orange.
 - Rev 2: Impeccable direction round. Dark + single neon-style accent was flagged as an AI-default look; Assembly and full motion stayed pinned, the visual world was re-derived. The user chose **The Composing Room** (letterpress composing room). This spec now follows it.
 - Rev 3 (phase 2): press primitives (set lines, lock, cursor) run on CSS transitions armed by IntersectionObserver, with the LOCK spring compiled to a CSS `linear()` easing. Content is visible by default and never waits on the Framer Motion chunk; only off-screen content is armed.
+- Rev 4 (phase 4): Work scenes use CSS scroll-driven animations (`animation-timeline`, a named view timeline per forme, pinned with `position: sticky` on wide screens; per-part `view()` on phones). No JavaScript drives them; without support or with reduced motion the formes are shown finished. Proofs are a native `<dialog>` (focus trap, inert page, Escape, focus return) with View Transitions for the card-to-proof morph (instant where unsupported). Case-study `role` is optional and left empty until confirmed.
 
 ## Goal
 
