@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
+  // Tailwind styles the résumé only; the portfolio uses plain CSS (src/site/styles).
   plugins: [react(), tailwindcss()],
   base: '/',
   build: {
@@ -10,9 +11,6 @@ export default defineConfig({
     rolldownOptions: {
       input: { main: 'index.html', resume: 'resume/index.html' },
     },
-    // The 3D still life is one lazy chunk (~250 kB gzip) loaded only on capable desktops; the
-    // initial bundle stays well under budget (checked in the e2e and build output).
-    chunkSizeWarningLimit: 1000,
   },
   test: {
     environment: 'jsdom',
@@ -21,19 +19,16 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       include: ['src/**/*.{ts,tsx}'],
-      // WebGL scene code cannot run in jsdom; it is covered by e2e/still-life.spec.ts instead.
+      // Frame-by-frame ScrollCraft wiring (ticker, solvers) cannot run meaningfully in jsdom; it is
+      // covered by e2e/smoke.spec.ts. Its pure logic (environment, anchors, words) is unit tested.
       exclude: [
         'src/**/*.test.{ts,tsx}',
         'src/test/**',
         'src/main.tsx',
         'src/resume/main.tsx',
-        'src/press/motionFeatures.ts',
-        'src/three/StillLife.tsx',
-        'src/three/Stick.tsx',
-        'src/three/glyphs.ts',
-        'src/three/labels.ts',
-        'src/three/CasePhysics.tsx',
-        'src/three/TypeCase3D.tsx',
+        'src/motion/engine.ts',
+        'src/motion/ticking.ts',
+        'src/motion/useMagnetic.ts',
       ],
       thresholds: { lines: 80, functions: 80, branches: 80, statements: 80 },
     },

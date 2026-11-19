@@ -1,7 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import '@fontsource-variable/bricolage-grotesque';
-import '@fontsource-variable/libre-franklin';
+import '@fontsource-variable/geist';
 import './resume.css';
 import Resume from './Resume';
 

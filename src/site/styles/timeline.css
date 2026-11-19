@@ -1,0 +1,232 @@
+/*
+ * Milestones: a line down the middle that draws itself with the scroll (--fill, 0 to 1, written by
+ * Timeline.tsx), a node per milestone that lights when the line reaches it ([data-reached]), and
+ * cards on alternating sides. Phones: the line moves to the left and every card sits to its right.
+ */
+.timeline-heading {
+  margin-bottom: clamp(28px, 4vw, 48px);
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.timeline {
+  --fill: 0;
+  --axis: 50%;
+  --node: 20px;
+  position: relative;
+}
+
+.timeline-track {
+  position: absolute;
+  top: 30px;
+  bottom: 30px;
+  left: var(--axis);
+  width: 2px;
+  translate: -1px 0;
+  border-radius: 2px;
+  background: var(--line);
+}
+
+.timeline-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--accent);
+  transform: scaleY(var(--fill));
+  transform-origin: 50% 0;
+}
+
+/* The pen: a small square riding the tip of the drawn line. */
+.timeline-pen {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--fill) * 100%);
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--accent);
+  translate: -50% -50%;
+  rotate: 45deg;
+  opacity: calc(min(var(--fill) * 40, 1) * (1 - max((var(--fill) - 0.995) * 200, 0)));
+}
+
+.milestones {
+  display: grid;
+  gap: clamp(20px, 3vw, 36px);
+}
+
+.kind-experience {
+  --kind: var(--accent);
+  --kind-soft: var(--accent-soft);
+  --kind-text: var(--accent-text);
+}
+.kind-education {
+  --kind: var(--solid-green);
+  --kind-soft: var(--live-bg);
+  --kind-text: var(--live);
+}
+.kind-achievement {
+  --kind: var(--solid-amber);
+  --kind-soft: var(--tool-bg);
+  --kind-text: var(--tool);
+}
+
+.milestone {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: calc(var(--node) * 2 + 40px);
+  align-items: start;
+}
+
+.milestone-node {
+  position: absolute;
+  top: 30px;
+  left: var(--axis);
+  width: var(--node);
+  height: var(--node);
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--line);
+  transition:
+    background-color 400ms var(--ease),
+    border-color 400ms var(--ease),
+    scale 500ms var(--ease);
+}
+.milestone[data-reached] .milestone-node {
+  background: var(--kind);
+  border-color: var(--kind);
+  scale: 1.2;
+}
+/* The ongoing milestone keeps a soft ping once it is reached. */
+.milestone[data-ongoing][data-reached] .milestone-node::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  background: var(--kind);
+  animation: ping 2.4s var(--ease) infinite;
+}
+
+.milestone-when {
+  padding-top: 16px;
+  color: var(--ink-2);
+  font-size: clamp(1.0625rem, 1.6vw, 1.375rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  transition: color 400ms var(--ease);
+}
+.milestone[data-reached] .milestone-when {
+  color: var(--ink);
+}
+
+.milestone-card {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  padding: 22px 24px;
+  border-radius: var(--radius);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  transition: border-color 400ms var(--ease);
+}
+.milestone[data-reached] .milestone-card {
+  border-color: var(--kind);
+}
+
+/* Desktop sides: the card faces the line, the period sits across from it. */
+.milestone[data-side='left'] .milestone-card {
+  grid-column: 1;
+  grid-row: 1;
+}
+.milestone[data-side='left'] .milestone-when {
+  grid-column: 2;
+  grid-row: 1;
+}
+.milestone[data-side='right'] .milestone-when {
+  grid-column: 1;
+  grid-row: 1;
+  text-align: right;
+}
+.milestone[data-side='right'] .milestone-card {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.milestone-kind {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: var(--kind-text);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.milestone-kind::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--kind);
+}
+
+.milestone-now {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--kind-soft);
+  color: var(--kind-text);
+  font-size: 0.75rem;
+}
+
+.milestone-title {
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+
+.milestone-detail {
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 760px) {
+  .timeline {
+    --axis: 10px;
+  }
+  .milestone {
+    grid-template-columns: 1fr;
+    row-gap: 10px;
+    padding-left: 40px;
+  }
+  .milestone[data-side] .milestone-when,
+  .milestone[data-side] .milestone-card {
+    grid-column: 1;
+    grid-row: auto;
+    text-align: left;
+  }
+  .milestone-when {
+    padding-top: 18px;
+    font-size: 1rem;
+  }
+  .milestone-node {
+    top: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .milestone-node,
+  .milestone-when,
+  .milestone-card {
+    transition: none;
+  }
+  .milestone[data-ongoing][data-reached] .milestone-node::after {
+    animation: none;
+  }
+  .timeline-pen {
+    display: none;
+  }
+}

@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { expect, test } from '@playwright/test';
 
-/** Budgets for the first load (gzip). The 3D and motion chunks load later, only where they are used. */
+/** Budgets for the first load (gzip). */
 const BUDGET = { initialJsKb: 110, initialCssKb: 14 };
 const DIST = resolve(process.cwd(), 'dist');
 
@@ -19,18 +19,12 @@ function initialAssets(htmlFile: string) {
 test.describe('budgets', () => {
   test.skip(({ isMobile }) => isMobile, 'build output is the same for every device');
 
-  test('the first load stays within budget, and never includes the 3D or motion code', () => {
+  test('the first load stays within budget', () => {
     const { js, css } = initialAssets('index.html');
     const jsKb = js.reduce((sum, f) => sum + gzipKb(f), 0);
     const cssKb = css.reduce((sum, f) => sum + gzipKb(f), 0);
     expect(jsKb, `initial JS ${jsKb.toFixed(1)} kB gzip`).toBeLessThanOrEqual(BUDGET.initialJsKb);
     expect(cssKb, `initial CSS ${cssKb.toFixed(1)} kB gzip`).toBeLessThanOrEqual(BUDGET.initialCssKb);
-    expect(js.some((f) => /scene-|StillLife-|TypeCase3D-|motionFeatures-/.test(f))).toBe(false);
-  });
-
-  test('the résumé loads no 3D or motion code either', () => {
-    const { js } = initialAssets('resume/index.html');
-    expect(js.some((f) => /scene-|StillLife-|TypeCase3D-|motionFeatures-/.test(f))).toBe(false);
   });
 });
 

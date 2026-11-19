@@ -1,0 +1,17 @@
+/* Résumé tokens: the portfolio's brand on paper. Light and printable; contrast pairs are AA or better. */
+@theme {
+  --color-ground: #e9ecf2;      /* page behind the sheet */
+  --color-paper: #ffffff;       /* the sheet */
+  --color-lead: #0b0d14;        /* body text, rules */
+  --color-lead-soft: #4a5163;   /* secondary text */
+  --color-ink: #0a5f8f;         /* links and the print button: the site's cyan, deepened for paper */
+  --color-ink-deep: #084a70;    /* hover */
+  --color-mark: #6d4dff;        /* focus ring: the site's violet */
+
+  --font-display: "Geist Variable", sans-serif;
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}

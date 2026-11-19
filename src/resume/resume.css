@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "../styles/tokens.css";
+@import "./styles/tokens.css";
 
 /* The résumé: outside the world. Plain, printable, no motion. */
 @layer base {

@@ -1,12 +1,8 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import '@fontsource-variable/bricolage-grotesque';
-import '@fontsource-variable/libre-franklin';
-import './index.css';
+import '@fontsource-variable/geist';
+import './site/styles/index.css';
 import App from './App';
-import { installLockEasing } from './press/lockEasing';
-
-installLockEasing();
 
 const root = document.getElementById('root');
 if (!root) throw new Error('Missing #root element in index.html');

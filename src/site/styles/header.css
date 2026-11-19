@@ -1,0 +1,111 @@
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  width: min(100% - 2 * var(--gutter), var(--max));
+  height: var(--header-h);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  letter-spacing: -0.02em;
+}
+
+.brand-mark {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  background: var(--accent);
+  transition: border-radius 400ms var(--ease);
+}
+.brand:hover .brand-mark {
+  border-radius: 50%;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 14px;
+  border-radius: 999px;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  transition:
+    color var(--fast) var(--ease),
+    background-color var(--fast) var(--ease);
+}
+.nav a:hover {
+  color: var(--ink);
+  background: var(--surface-2);
+}
+
+.nav .nav-pill {
+  margin-left: 6px;
+  min-height: 40px;
+  background: var(--ink);
+  color: var(--bg);
+}
+.nav .nav-pill:hover {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+/* Phones: brand on its own row, the nav as a second row of pills. */
+@media (max-width: 640px) {
+  .header-inner {
+    height: auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding-block: 6px 8px;
+  }
+  .nav {
+    justify-content: space-between;
+    gap: 0;
+    margin-inline: -10px;
+  }
+  .nav a {
+    padding-inline: 10px;
+    font-size: 0.875rem;
+  }
+  .nav .nav-pill {
+    margin-left: 0;
+    min-height: 36px;
+  }
+  :root {
+    --header-h: 104px;
+  }
+}

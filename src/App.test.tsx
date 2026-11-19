@@ -1,138 +1,65 @@
-import { describe, expect, it, vi } from 'vitest';
-import { act, render, screen, within } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
 import App from './App';
 import { achievements, education, experience, personalInfo, projects } from './data';
-import { navSections, sections } from './lib/sections';
-import { asset } from './lib/asset';
 
-describe('App (phase 1: content complete before motion)', () => {
-  it('renders every section in page order', () => {
-    const { container } = render(<App />);
-    const ids: string[] = sections.map((s) => s.id);
-    const rendered = Array.from(container.querySelectorAll('[id]'))
-      .map((el) => el.id)
-      .filter((id) => ids.includes(id));
-    expect(rendered).toEqual(ids);
+describe('App', () => {
+  it('names the page after Ahmad', () => {
+    render(<App />);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveAccessibleName(personalInfo.name);
   });
 
-  it('has one h1 (the name) and an h2 per later section', () => {
+  it('has every section, each with an anchor for the nav', () => {
     render(<App />);
-    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
-    expect(screen.getByRole('heading', { level: 1, name: personalInfo.name })).toBeInTheDocument();
-    for (const s of sections.slice(1)) {
-      expect(screen.getByRole('heading', { level: 2, name: s.title })).toBeInTheDocument();
+    for (const id of ['top', 'about', 'work', 'toolkit', 'contact']) {
+      expect(document.getElementById(id), `#${id}`).not.toBeNull();
+    }
+    const nav = screen.getByRole('navigation', { name: 'Primary' });
+    expect(within(nav).getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(['#about', '#work', '#toolkit', '#contact', 'resume/']);
+  });
+
+  it('labels every section with its own heading', () => {
+    render(<App />);
+    for (const [id, name] of [
+      ['work', 'Selected work'],
+      ['about', 'Software that sees, learns and holds up.'],
+      ['toolkit', 'What I build with.'],
+      ['contact', 'Get in touch'],
+    ]) {
+      expect(document.getElementById(id)).toHaveAccessibleName(name);
     }
   });
 
-  it('offers a skip link to the main content', () => {
+  it('lists every project as a card with an open button', () => {
     render(<App />);
-    expect(screen.getByRole('link', { name: 'Skip to content' })).toHaveAttribute('href', '#main');
-    expect(document.getElementById('main')?.tagName).toBe('MAIN');
+    for (const p of projects) expect(screen.getByRole('button', { name: p.title })).toBeInTheDocument();
   });
 
-  it('links both navs to every non-hero section, in order', () => {
+  it('reads the skills band out once, not once per repeated copy', () => {
     render(<App />);
-    const navs = screen.getAllByRole('navigation', { name: 'Primary' });
-    expect(navs).toHaveLength(2);
-    for (const nav of navs) {
-      const hrefs = within(nav)
-        .getAllByRole('link')
-        .map((a) => a.getAttribute('href'))
-        .filter((h) => h !== '#hero');
-      expect(hrefs).toEqual(navSections.map((s) => `#${s.id}`));
-    }
+    const band = screen.getByRole('region', { name: 'Skills' });
+    const runs = band.querySelectorAll('.marquee-run');
+    expect(runs.length).toBeGreaterThan(1);
+    expect([...runs].filter((r) => !r.hasAttribute('aria-hidden'))).toHaveLength(1);
   });
 
-  it('hero shows role, bio, status, and the two actions', () => {
+  it('gives the bio as plain text, with the per-word copy hidden', () => {
     render(<App />);
-    const hero = document.getElementById('hero')!;
-    expect(within(hero).getByText(personalInfo.role)).toBeInTheDocument();
-    expect(within(hero).getByText(personalInfo.bio)).toBeInTheDocument();
-    expect(within(hero).getByText(personalInfo.status)).toBeInTheDocument();
-    expect(within(hero).getByRole('link', { name: 'See the work' })).toHaveAttribute('href', '#work');
-    expect(within(hero).getByRole('link', { name: 'Get in touch' })).toHaveAttribute('href', '#contact');
+    const about = document.getElementById('about');
+    expect(about).toHaveTextContent(personalInfo.bio);
+    expect(about?.querySelector('.word')?.closest('[aria-hidden="true"]')).not.toBeNull();
   });
 
-  it('work sets every project with its screenshot and a way into its proof', () => {
+  it('lists every milestone in the timeline, read as one list', () => {
     render(<App />);
-    const work = document.getElementById('work')!;
-    for (const p of projects) {
-      const heading = within(work).getByRole('heading', { level: 3, name: p.title });
-      const forme = heading.closest('article')!;
-      expect(within(forme).getByText(p.description)).toBeInTheDocument();
-      expect(within(forme).getByRole('img', { name: `${p.title} screenshot` })).toHaveAttribute('src', asset(p.image!));
-      expect(within(forme).getByRole('button', { name: `Read the proof: ${p.title}` })).toBeInTheDocument();
-    }
+    const list = screen.getByRole('list', { name: /Milestones/ });
+    expect(within(list).getAllByRole('listitem')).toHaveLength(experience.length + education.length + achievements.length);
   });
 
-  it('story lists education, experience, and achievements', () => {
+  it('links the hero to the featured case study', () => {
     render(<App />);
-    const story = document.getElementById('story')!;
-    for (const item of [...education, ...experience, ...achievements]) {
-      expect(within(story).getByText(item.title)).toBeInTheDocument();
-    }
-  });
-
-  it('toolkit lists every skill under its domain', () => {
-    render(<App />);
-    const toolkit = document.getElementById('toolkit')!;
-    for (const group of personalInfo.skills) {
-      const domain = within(toolkit).getByRole('heading', { level: 3, name: group.domain });
-      const list = domain.parentElement!.querySelector('ul')!;
-      expect(within(list).getAllByRole('listitem').map((li) => li.textContent)).toEqual(group.items.map((s) => s.name));
-    }
-  });
-
-  it('contact offers email, GitHub, and WhatsApp', () => {
-    render(<App />);
-    const contact = document.getElementById('contact')!;
-    expect(within(contact).getByRole('link', { name: personalInfo.socials.email })).toHaveAttribute(
-      'href',
-      `mailto:${personalInfo.socials.email}`,
-    );
-    expect(within(contact).getByRole('link', { name: 'GitHub, opens in a new tab' })).toHaveAttribute(
-      'href',
-      personalInfo.socials.github,
-    );
-    expect(within(contact).getByRole('link', { name: 'WhatsApp, opens in a new tab' })).toHaveAttribute(
-      'href',
-      personalInfo.socials.whatsapp,
-    );
-  });
-
-  it('opens external links in a new tab safely, and says so', () => {
-    render(<App />);
-    const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('a[href^="http"]'));
-    expect(links.length).toBeGreaterThan(0);
-    for (const a of links) {
-      expect(a).toHaveAttribute('target', '_blank');
-      expect(a.getAttribute('rel')).toContain('noreferrer');
-      expect(a).toHaveTextContent(', opens in a new tab');
-    }
-  });
-
-  it('marks the section being read as current in both navs', () => {
-    const observers: IntersectionObserverCallback[] = [];
-    vi.stubGlobal(
-      'IntersectionObserver',
-      class {
-        constructor(cb: IntersectionObserverCallback) {
-          observers.push(cb);
-        }
-        observe() {}
-        disconnect() {}
-      },
-    );
-    render(<App />);
-    act(() => {
-      observers.forEach((cb) =>
-        cb([{ target: document.getElementById('story')!, isIntersecting: true } as unknown as IntersectionObserverEntry], {} as IntersectionObserver),
-      );
-    });
-    for (const nav of screen.getAllByRole('navigation', { name: 'Primary' })) {
-      expect(within(nav).getByRole('link', { name: 'Story' })).toHaveAttribute('aria-current', 'location');
-      expect(within(nav).getByRole('link', { name: 'Work' })).not.toHaveAttribute('aria-current');
-    }
-    vi.unstubAllGlobals();
+    const hero = document.getElementById('top') as HTMLElement;
+    const featured = within(hero).getByRole('link', { name: /Featured/ });
+    expect(featured.getAttribute('href')).toMatch(/^#work\//);
   });
 });

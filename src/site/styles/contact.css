@@ -1,0 +1,94 @@
+.contact-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 64px);
+  padding: clamp(28px, 6vw, 72px);
+  border-radius: var(--radius-l);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.contact-copy {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 18px;
+}
+
+.eyebrow-on-accent {
+  color: inherit;
+}
+.eyebrow-on-accent .eyebrow-index {
+  background: var(--accent-ink);
+  color: var(--accent);
+}
+
+.contact-title {
+  font-size: clamp(2.75rem, 7vw, 5.5rem);
+  font-weight: 650;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+
+.contact-lede {
+  max-width: 34ch;
+  font-size: 1.125rem;
+}
+
+.contact-email {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  max-width: 100%;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: var(--accent-ink);
+  color: var(--accent);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  transition:
+    background-color var(--fast) var(--ease),
+    color var(--fast) var(--ease);
+}
+.contact-email:hover {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+.contact-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+.contact-links a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.contact-panel :focus-visible {
+  outline-color: var(--accent-ink);
+}
+
+.contact-form {
+  padding: clamp(20px, 3vw, 32px);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+}
+.contact-form :focus-visible {
+  outline-color: var(--accent);
+}
+
+@media (max-width: 860px) {
+  .contact-panel {
+    grid-template-columns: 1fr;
+  }
+}
