@@ -13,11 +13,11 @@ const KIND_LABEL: Record<FactKind, string> = {
 };
 
 /** Where a milestone's node sits below the top of its row, in px (matches .milestone-node in CSS). */
-const NODE_OFFSET = 30;
+const NODE_OFFSET = 28;
 
 function Milestone({ fact, index }: { fact: Fact; index: number }) {
   // Desktop alternates sides: even rows hold their card on the left, so it slides in from the left.
-  const card = useReveal<HTMLDivElement>({ direction: index % 2 === 0 ? 'right' : 'left', distance: 40 });
+  const card = useReveal<HTMLDivElement>({ direction: index % 2 === 0 ? 'right' : 'left', distance: 12 });
   const when = useReveal<HTMLParagraphElement>({ direction: 'none', delay: 0.12 });
   const ongoing = isOngoing(fact.period);
 
@@ -30,7 +30,7 @@ function Milestone({ fact, index }: { fact: Fact; index: number }) {
       <div ref={card} className="milestone-card">
         <p className="milestone-kind">
           {KIND_LABEL[fact.kind]}
-          {ongoing && <span className="milestone-now">Ongoing</span>}
+          {ongoing && ' · ongoing'}
         </p>
         <h3 className="milestone-title">{fact.title}</h3>
         {fact.detail && <p className="milestone-detail">{fact.detail}</p>}

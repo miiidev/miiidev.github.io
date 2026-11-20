@@ -93,5 +93,8 @@ export function milestones(): Fact[] {
     .map(({ fact }) => fact);
 }
 
-/** A period set for display: an en dash between its ends. */
-export const formatPeriod = (period: string) => period.replace(/\s+-\s+/g, ' – ');
+const FULL_MONTH = /\b(January|February|March|April|May|June|July|August|September|October|November|December)\b/g;
+
+/** A period set for display: one date format (three-letter months) and an en dash between its ends. */
+export const formatPeriod = (period: string) =>
+  period.replace(FULL_MONTH, (month) => month.slice(0, 3)).replace(/\s+-\s+/g, ' – ');

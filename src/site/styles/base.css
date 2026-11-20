@@ -108,11 +108,11 @@ main:focus {
   top: 12px;
   left: 12px;
   z-index: 100;
-  padding: 10px 16px;
-  border-radius: 999px;
+  padding: 8px 16px;
+  border-radius: var(--radius-s);
   background: var(--ink);
   color: var(--bg);
-  font-weight: 600;
+  font-weight: 500;
   transform: translateY(-160%);
   transition: transform var(--fast) var(--ease);
 }
@@ -126,7 +126,12 @@ main:focus {
 }
 
 .section {
-  padding-block: clamp(72px, 12vw, 140px);
+  padding-block: clamp(80px, 11vw, 128px);
+}
+
+/* Two sections on the same background share one gap instead of stacking both paddings. */
+.section:not(.section-alt) + .section:not(.section-alt) {
+  padding-top: 0;
 }
 
 .section-alt {
@@ -134,56 +139,38 @@ main:focus {
 }
 
 .eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--ink-2);
-  font-size: 0.875rem;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-}
-
-.eyebrow-index {
-  display: inline-grid;
-  place-items: center;
-  min-width: 34px;
-  height: 24px;
-  padding-inline: 8px;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent-text);
-  font-size: 0.75rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  font-weight: 400;
 }
 
 .section-head {
   display: grid;
-  gap: 16px;
-  margin-bottom: clamp(40px, 6vw, 72px);
+  gap: 12px;
+  margin-bottom: clamp(40px, 6vw, 64px);
 }
 
 .section-title {
-  max-width: 18ch;
-  font-size: clamp(2.25rem, 5.5vw, 4rem);
-  font-weight: 600;
-  line-height: 1.02;
-  letter-spacing: -0.04em;
+  max-width: 20ch;
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
 .tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 4px;
 }
 .tags li {
-  padding: 4px 10px;
-  border-radius: 999px;
+  padding: 4px 8px;
+  border-radius: var(--radius-xs);
   background: var(--surface-2);
   color: var(--ink-2);
   font-size: 0.8125rem;
-  font-weight: 500;
 }
 
 .site-footer {

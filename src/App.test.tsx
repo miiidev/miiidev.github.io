@@ -22,8 +22,8 @@ describe('App', () => {
     render(<App />);
     for (const [id, name] of [
       ['work', 'Selected work'],
-      ['about', 'Software that sees, learns and holds up.'],
-      ['toolkit', 'What I build with.'],
+      ['about', 'Software that sees, learns and holds up'],
+      ['toolkit', 'What I build with'],
       ['contact', 'Get in touch'],
     ]) {
       expect(document.getElementById(id)).toHaveAccessibleName(name);

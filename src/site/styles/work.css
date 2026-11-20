@@ -21,63 +21,47 @@
 }
 .project-card:hover,
 .project-card:focus-within {
-  border-color: var(--ink);
+  border-color: color-mix(in srgb, var(--ink) 28%, transparent);
 }
 
-.tint-blue {
-  --panel: var(--tint-blue);
-}
-.tint-amber {
-  --panel: var(--tint-amber);
-}
-.tint-green {
-  --panel: var(--tint-green);
-}
-
+/* The screenshot is the card's moment: it carries the colour, the panel around it stays neutral. */
 .project-panel {
   display: grid;
   place-items: center;
   padding: clamp(24px, 4vw, 48px);
-  background: var(--panel);
+  background: var(--surface-2);
   overflow: hidden;
 }
 
 .project-shot {
   width: 100%;
-  border-radius: var(--radius);
+  border-radius: var(--radius-s);
   border: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
-  transition: scale 700ms var(--ease);
-}
-.project-card:hover .project-shot {
-  scale: 1.03;
 }
 
 .project-body {
   display: grid;
   align-content: center;
   justify-items: start;
-  gap: 14px;
+  gap: 12px;
   padding: clamp(24px, 4vw, 48px);
 }
 
 .project-meta {
   display: flex;
   align-items: center;
-  gap: 12px;
-  color: var(--ink-2);
-  font-size: 0.875rem;
+  gap: 16px;
+  color: var(--ink-3);
+  font-family: var(--mono);
+  font-size: 0.8125rem;
   font-variant-numeric: tabular-nums;
-}
-.project-num {
-  font-weight: 600;
-  color: var(--ink);
 }
 
 .project-name {
-  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
-  font-weight: 650;
-  line-height: 1.05;
-  letter-spacing: -0.04em;
+  font-size: clamp(1.75rem, 3.2vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
 }
 
 /* The title's button stretches over the whole card, so the card is one target. */
@@ -109,27 +93,28 @@
   color: var(--ink-2);
 }
 
+/* The signature: each project's key fact as a mono readout. */
 .project-fact {
-  padding: 8px 14px;
+  padding: 8px 12px;
   border-radius: var(--radius-s);
-  background: var(--panel);
-  font-size: 0.9375rem;
-  font-weight: 500;
+  border: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 0.8125rem;
 }
 
 .project-more {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin-top: 6px;
-  color: var(--accent);
-  font-weight: 600;
+  margin-top: 8px;
+  color: var(--accent-text);
+  font-weight: 500;
 }
 .project-more .arrow {
   transition: transform var(--fast) var(--ease);
 }
 .project-card:hover .project-more .arrow {
-  transform: translateX(5px);
+  transform: translateX(4px);
 }
 
 @media (max-width: 860px) {

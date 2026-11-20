@@ -1,27 +1,22 @@
 import { personalInfo } from '../../data';
-import { useMagnetic } from '../../motion/useMagnetic';
 import { useReveal } from '../../motion/useReveal';
 import { MessageForm } from './MessageForm';
 
 export function Contact() {
   const { email, github, whatsapp } = personalInfo.socials;
-  const panel = useReveal<HTMLDivElement>({ distance: 56 });
-  const mail = useMagnetic<HTMLAnchorElement>(0.15);
+  const panel = useReveal<HTMLDivElement>();
 
   return (
     <section id="contact" className="section" aria-labelledby="contact-title" tabIndex={-1}>
       <div className="container">
         <div ref={panel} className="contact-panel">
           <div className="contact-copy">
-            <p className="eyebrow eyebrow-on-accent">
-              <span className="eyebrow-index">04</span>
-              Contact
-            </p>
+            <p className="eyebrow">Contact</p>
             <h2 id="contact-title" className="contact-title">
               Get in touch
             </h2>
             <p className="contact-lede">Open to internships and collaborations. Write here, or reach me directly.</p>
-            <a ref={mail} className="contact-email" href={`mailto:${email}`}>
+            <a className="contact-email" href={`mailto:${email}`}>
               {email}
             </a>
             <ul className="contact-links">

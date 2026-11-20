@@ -9,24 +9,24 @@ interface ProjectCardProps {
   onOpen: (slug: string) => void;
 }
 
-const TINTS = ['blue', 'amber', 'green'] as const;
+/** "offline tool" → "Offline tool": sentence case, set in code rather than with text-transform. */
+const sentence = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
-/** One project as a flat card: a tinted panel with the screenshot drifting inside, and the summary. */
+/** One project as a flat card: a neutral panel with the screenshot drifting inside, and the summary. */
 export function ProjectCard({ project: p, index, onOpen }: ProjectCardProps) {
-  const card = useReveal<HTMLLIElement>({ distance: 48 });
-  const shot = useParallax<HTMLImageElement>(-0.08, 28);
-  const tint = TINTS[index % TINTS.length];
+  const card = useReveal<HTMLLIElement>();
+  const shot = useParallax<HTMLImageElement>(-0.06, 20);
 
   return (
-    <li ref={card} className={`project-card tint-${tint}`} data-flip={index % 2 === 1 || undefined}>
+    <li ref={card} className="project-card" data-flip={index % 2 === 1 || undefined}>
       <div className="project-panel">
         {p.image && <img ref={shot} className="project-shot" src={asset(p.image)} alt="" loading="lazy" width={1440} height={684} />}
       </div>
       <div className="project-body">
         <p className="project-meta">
-          <span className="project-num">{String(index + 1).padStart(2, '0')}</span>
+          <span>{String(index + 1).padStart(2, '0')}</span>
           <span>{p.year}</span>
-          <span className={`state state-${p.state.replace(' ', '-')}`}>{p.state}</span>
+          <span className={`state state-${p.state.replace(' ', '-')}`}>{sentence(p.state)}</span>
         </p>
         <h3 className="project-name">
           {/* The whole card is the target; the button keeps one tab stop and a real name. */}

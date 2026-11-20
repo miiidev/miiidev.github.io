@@ -39,3 +39,6 @@ playwright-report
 
 # Impeccable review captures (regenerated each finish review)
 .impeccable/review/
+
+# unslop story video (presentation piece, not part of the site)
+unslop-story/

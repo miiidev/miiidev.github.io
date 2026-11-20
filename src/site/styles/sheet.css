@@ -46,26 +46,25 @@
 
 .sheet-body {
   display: grid;
-  gap: 28px;
+  gap: 32px;
   padding: clamp(24px, 5vw, 48px);
 }
 
 .sheet-head {
   display: grid;
   grid-template-columns: 1fr auto;
-  gap: 10px 16px;
+  gap: 8px 16px;
   align-items: start;
 }
 .sheet-head .eyebrow {
   grid-column: 1;
-  text-transform: capitalize;
 }
 .sheet-title {
   grid-column: 1;
   font-size: clamp(2rem, 5vw, 3rem);
-  font-weight: 650;
-  line-height: 1;
-  letter-spacing: -0.045em;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
 }
 .sheet-desc {
   grid-column: 1;
@@ -76,11 +75,11 @@
   grid-column: 2;
   grid-row: 1 / span 3;
   min-height: 44px;
-  padding: 0 18px;
+  padding: 0 16px;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-s);
   background: var(--surface-2);
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
   transition: background-color var(--fast) var(--ease);
 }
@@ -102,11 +101,11 @@
   display: grid;
   grid-template-columns: 8rem 1fr;
   gap: 4px 24px;
-  padding-block: 18px;
+  padding-block: 16px;
   border-top: 1px solid var(--line);
 }
 .study dt {
-  font-weight: 600;
+  font-weight: 500;
 }
 .study dd {
   color: var(--ink-2);

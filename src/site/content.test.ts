@@ -81,4 +81,9 @@ describe('formatPeriod', () => {
     expect(formatPeriod('Jul 2025 - Jun 2026')).toBe('Jul 2025 – Jun 2026');
     expect(formatPeriod('Now')).toBe('Now');
   });
+
+  it('shortens full month names so every period reads in one format', () => {
+    expect(formatPeriod('August 2026 - September 2026')).toBe('Aug 2026 – Sep 2026');
+    expect(formatPeriod('2020 - 2024')).toBe('2020 – 2024');
+  });
 });

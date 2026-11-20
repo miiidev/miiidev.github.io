@@ -124,7 +124,7 @@ export const experience: ExperienceItem[] = [
   {
     period: "August 2026 - September 2026",
     title: "Programming Tutor",
-    description: "Teaching Java to one-on-one to beginners, which keeps my fundamentals sharp and my communication clear.",
+    description: "Teaching Java one-on-one to beginners, which keeps my fundamentals sharp and my communication clear.",
     tags: ["Java"],
   },
 ];
@@ -154,7 +154,7 @@ export const achievements: AchievementItem[] = [
   {
     year: "2023",
     title: "3rd Place, Pertandingan Pembangunan Aplikasi Android",
-    description: "My team built an Android app, CourseFit, an app that helps student to discover their career pathways through questionnaire and placed 3rd in a state-level competition.",
+    description: "My team built an Android app, CourseFit, an app that helps students discover their career pathways through a questionnaire, and placed 3rd in a state-level competition.",
   },
 ];
 

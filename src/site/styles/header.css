@@ -21,20 +21,15 @@
   align-items: center;
   gap: 10px;
   min-height: 44px;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 1.0625rem;
-  letter-spacing: -0.02em;
 }
 
 .brand-mark {
-  width: 22px;
-  height: 22px;
-  border-radius: 7px;
-  background: var(--accent);
-  transition: border-radius 400ms var(--ease);
-}
-.brand:hover .brand-mark {
-  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-xs);
+  background: var(--ink);
 }
 
 .nav {
@@ -47,8 +42,8 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding-inline: 14px;
-  border-radius: 999px;
+  padding-inline: 12px;
+  border-radius: var(--radius-s);
   color: var(--ink-2);
   font-size: 0.9375rem;
   font-weight: 500;
@@ -62,7 +57,7 @@
 }
 
 .nav .nav-pill {
-  margin-left: 6px;
+  margin-left: 8px;
   min-height: 40px;
   background: var(--ink);
   color: var(--bg);

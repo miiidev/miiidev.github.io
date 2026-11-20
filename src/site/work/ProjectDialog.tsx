@@ -54,7 +54,7 @@ export function ProjectDialog({ project, onClose }: ProjectDialogProps) {
         <article className="sheet-body">
           <header className="sheet-head">
             <p className="eyebrow">
-              {project.year} · {project.state}
+              {project.year} · {project.state.charAt(0).toUpperCase() + project.state.slice(1)}
             </p>
             <h2 id="project-title" className="sheet-title">
               {project.title}

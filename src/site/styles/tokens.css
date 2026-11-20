@@ -1,4 +1,7 @@
-/* Flat system: solid fills, no shadows, no gradients. Depth comes from tone and motion only. */
+/*
+ * Flat system: solid fills, no gradients, no glows. Depth comes from tone (bg → surface → surface-2)
+ * and hairlines. One accent, used rarely: the primary action, the drawn milestone line, focus.
+ */
 :root {
   color-scheme: light dark;
 
@@ -7,34 +10,27 @@
   --surface-2: #ecece7;
   --ink: #111114;
   --ink-2: #53545b;
+  --ink-3: #6b6c72;
   --line: #e2e2dc;
   --accent: #2f5bff;
   --accent-ink: #ffffff;
-  --accent-soft: #e3e9ff;
-  /* Accent as small text on accent-soft: darker in light so it stays AA. */
+  /* Accent as text on light surfaces: darker so it stays AA. */
   --accent-text: #2448e0;
 
-  /* Project panels and hero shapes: three flat tints and their solid partners. */
-  --tint-blue: #dfe6ff;
-  --tint-amber: #ffeccc;
-  --tint-green: #d8f3e3;
-  --solid-amber: #ffb224;
-  --solid-green: #1fb36b;
-
-  --live: #0a7040;
-  --live-bg: #dcf5e7;
-  --tool: #8a5a00;
-  --tool-bg: #fff0d1;
+  /* Semantic only: a project that is live, and the status line. */
+  --live: #16a34a;
 
   --font: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'Geist Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --radius-xs: 6px;
   --radius-s: 10px;
-  --radius: 18px;
-  --radius-l: 28px;
+  --radius: 16px;
+  --radius-l: 20px;
   --gutter: clamp(16px, 4vw, 40px);
   --max: 1180px;
   --header-h: 64px;
-  --ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --fast: 180ms;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --fast: 160ms;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -44,21 +40,12 @@
     --surface-2: #1e1e23;
     --ink: #f3f3f0;
     --ink-2: #a4a5ad;
+    --ink-3: #8a8b93;
     --line: #2a2a30;
     --accent: #7891ff;
     --accent-ink: #0b0b10;
-    --accent-soft: #1d2340;
-    --accent-text: #7891ff;
+    --accent-text: #8ea2ff;
 
-    --tint-blue: #1b2140;
-    --tint-amber: #33280f;
-    --tint-green: #10291c;
-    --solid-amber: #ffbe47;
-    --solid-green: #35c983;
-
-    --live: #5fd897;
-    --live-bg: #12301f;
-    --tool: #ffc966;
-    --tool-bg: #33280f;
+    --live: #4cc38a;
   }
 }

@@ -13,7 +13,7 @@ export function Work() {
   return (
     <section id="work" className="section" aria-labelledby="work-title" tabIndex={-1}>
       <div className="container">
-        <SectionHead id="work" index="02" title="Selected work" />
+        <SectionHead id="work" title="Selected work" />
         <ul className="projects">
           {projects.map((p, i) => (
             <ProjectCard key={p.slug} project={p} index={i} onOpen={(s) => open(s as (typeof slugs)[number])} />

@@ -1,4 +1,3 @@
-import type { CSSProperties } from 'react';
 import { personalInfo, type SkillGroup } from '../data';
 import { useReveal } from '../motion/useReveal';
 import { SectionHead } from './SectionHead';
@@ -13,8 +12,7 @@ function GroupCard({ group, index }: { group: SkillGroup; index: number }) {
       </p>
       <ul className="chips">
         {group.items.map((s) => (
-          <li key={s.name} className="chip" style={{ '--chip': s.color } as CSSProperties}>
-            <span className="chip-dot" aria-hidden="true" />
+          <li key={s.name} className="chip">
             {s.name}
           </li>
         ))}
@@ -27,8 +25,8 @@ export function Toolkit() {
   return (
     <section id="toolkit" className="section" aria-labelledby="toolkit-title" tabIndex={-1}>
       <div className="container">
-        <SectionHead id="toolkit" index="03" title="Toolkit">
-          What I build with.
+        <SectionHead id="toolkit" title="Toolkit">
+          What I build with
         </SectionHead>
         <ul className="tool-groups">
           {personalInfo.skills.map((g, i) => (
