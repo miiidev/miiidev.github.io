@@ -22,6 +22,30 @@ test('never scrolls sideways', async ({ page }) => {
   expect(overflow).toBeLessThanOrEqual(0);
 });
 
+test('header brand, nav, and theme toggle never overlap', async ({ page, isMobile }) => {
+  const brand = await page.locator('.brand').boundingBox();
+  const nav = await page.locator('.primary-nav').boundingBox();
+  const toggle = await page.locator('.theme-toggle').boundingBox();
+  const resume = await page.locator('.primary-nav a[href="resume/"]').boundingBox();
+
+  expect(brand).not.toBeNull();
+  expect(nav).not.toBeNull();
+  expect(toggle).not.toBeNull();
+  expect(resume).not.toBeNull();
+
+  // Brand and theme toggle must never collide
+  expect(brand!.x + brand!.width).toBeLessThan(toggle!.x);
+
+  if (isMobile) {
+    // Mobile bottom dock sits near the bottom of the viewport, well below the top header
+    expect(nav!.y).toBeGreaterThan(toggle!.y + toggle!.height + 200);
+  } else {
+    // Desktop nav sits cleanly between brand and header actions
+    expect(brand!.x + brand!.width).toBeLessThanOrEqual(nav!.x);
+    expect(nav!.x + nav!.width).toBeLessThanOrEqual(toggle!.x);
+  }
+});
+
 test('nav jumps to every section', async ({ page }) => {
   const nav = page.getByRole('navigation', { name: 'Primary' });
   const stops = [
