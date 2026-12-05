@@ -16,8 +16,11 @@
     "deploy": "gh-pages -d dist"
   },
   "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.0",
+    "@fontsource-variable/dm-sans": "^5.3.0",
     "@fontsource-variable/geist": "^5.3.0",
     "@fontsource-variable/geist-mono": "^5.3.0",
+    "@fontsource/dm-mono": "^5.3.0",
     "@scrollcraft/core": "0.1.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

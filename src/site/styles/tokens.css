@@ -1,51 +1,81 @@
 /*
- * Flat system: solid fills, no gradients, no glows. Depth comes from tone (bg → surface → surface-2)
- * and hairlines. One accent, used rarely: the primary action, the drawn milestone line, focus.
+ * Pure Monochrome Obsidian (Vercel / Rauno / Paco inspired).
+ * True achromatic zinc/black surfaces, 1px hairlines, crisp white primary CTAs.
+ * Real content (portrait & project screenshots) carries all the color.
  */
 :root {
-  color-scheme: light dark;
+  color-scheme: dark light;
 
-  --bg: #f6f6f3;
-  --surface: #ffffff;
-  --surface-2: #ecece7;
-  --ink: #111114;
-  --ink-2: #53545b;
-  --ink-3: #6b6c72;
-  --line: #e2e2dc;
-  --accent: #2f5bff;
-  --accent-ink: #ffffff;
-  /* Accent as text on light surfaces: darker so it stays AA. */
-  --accent-text: #2448e0;
+  --bg-canvas: #09090b;
+  --bg-surface: #111113;
+  --bg-tint-sky: #131316;
+  --bg-tint-indigo: #111113;
+  --bg-tint-mint: #131316;
+  --bg-ink-panel: #0d0d0f;
 
-  /* Semantic only: a project that is live, and the status line. */
-  --live: #16a34a;
+  --ink-primary: #fafafa;
+  --ink-secondary: #a1a1aa;
+  --ink-muted: #71717a;
+  --ink-on-accent: #09090b;
 
-  --font: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --mono: 'Geist Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
-  --radius-xs: 6px;
+  --border-tactile: #27272a;
+  --border-subtle: #1f1f22;
+  --accent-cobalt: #fafafa;
+  --accent-text: #e4e4e7;
+  --status-live: #22c55e;
+
+  /* Compatibility aliases */
+  --bg: var(--bg-canvas);
+  --surface: var(--bg-surface);
+  --surface-2: #18181b;
+  --ink: var(--ink-primary);
+  --ink-2: var(--ink-secondary);
+  --ink-3: var(--ink-muted);
+  --line: var(--border-subtle);
+  --accent: var(--accent-cobalt);
+  --accent-ink: var(--ink-on-accent);
+  --live: var(--status-live);
+
+  --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font: 'DM Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'DM Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  --radius-xs: 8px;
   --radius-s: 10px;
   --radius: 16px;
   --radius-l: 20px;
-  --gutter: clamp(16px, 4vw, 40px);
-  --max: 1180px;
-  --header-h: 64px;
+  --radius-pill: 999px;
+
+  --gutter: clamp(16px, 3.6vw, 48px);
+  --max: 1344px;
+  --header-h: 80px;
+
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --fast: 160ms;
+  --tactile-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.7);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0d0d10;
-    --surface: #16161a;
-    --surface-2: #1e1e23;
-    --ink: #f3f3f0;
-    --ink-2: #a4a5ad;
-    --ink-3: #8a8b93;
-    --line: #2a2a30;
-    --accent: #7891ff;
-    --accent-ink: #0b0b10;
-    --accent-text: #8ea2ff;
+:root[data-theme='light'] {
+  color-scheme: light;
 
-    --live: #4cc38a;
-  }
+  --bg-canvas: #fafafa;
+  --bg-surface: #ffffff;
+  --bg-tint-sky: #f4f4f5;
+  --bg-tint-indigo: #f4f4f5;
+  --bg-tint-mint: #f4f4f5;
+  --bg-ink-panel: #111113;
+
+  --ink-primary: #09090b;
+  --ink-secondary: #52525b;
+  --ink-muted: #71717a;
+  --ink-on-accent: #fafafa;
+
+  --border-tactile: #e4e4e7;
+  --border-subtle: #e4e4e7;
+  --accent-cobalt: #09090b;
+  --accent-text: #18181b;
+  --status-live: #16a34a;
+  --surface-2: #f4f4f5;
+  --tactile-shadow: 0 8px 24px -14px rgba(9, 9, 11, 0.14);
 }

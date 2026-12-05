@@ -3,59 +3,64 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 48px;
-  padding: 0 20px;
-  border: 0;
-  border-radius: var(--radius-s);
-  font-size: 1rem;
-  font-weight: 500;
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-tactile);
+  font-family: var(--font);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
+  touch-action: manipulation;
   transition:
-    background-color var(--fast) var(--ease),
-    color var(--fast) var(--ease),
-    scale var(--fast) var(--ease);
+    transform 140ms var(--ease),
+    background-color 160ms var(--ease),
+    border-color 160ms var(--ease),
+    color 160ms var(--ease),
+    opacity 160ms var(--ease);
 }
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    transform: translateY(-1px);
+  }
+  .btn-solid:hover {
+    opacity: 0.9;
+  }
+  .btn-flat:hover {
+    border-color: var(--ink-muted);
+    background: var(--surface-2);
+  }
+}
+
 .btn:active {
-  scale: 0.98;
+  transform: scale(0.97);
+  transition-duration: 0ms;
 }
 
 .btn-solid {
-  background: var(--accent);
-  color: var(--accent-ink);
-}
-.btn-solid:hover {
-  background: var(--ink);
-  color: var(--bg);
+  background: var(--accent-cobalt);
+  border-color: var(--accent-cobalt);
+  color: var(--ink-on-accent);
 }
 
 .btn-flat {
-  background: var(--surface);
-  color: var(--ink);
-  box-shadow: inset 0 0 0 1px var(--line);
-}
-.btn-flat:hover {
-  background: var(--surface-2);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
 }
 
-.btn:disabled {
-  cursor: progress;
-  opacity: 0.6;
+.btn-sm {
+  min-height: 38px;
+  padding: 0 16px;
+  font-size: 0.875rem;
 }
 
-/* A project's state: quiet mono text after a small dot; only "live" gets a colour. */
-.state {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--ink-2);
-}
-.state::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--ink-3);
-}
-.state-live::before {
-  background: var(--live);
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .btn:hover,
+  .btn:active {
+    transform: none;
+    transition: none;
+  }
 }

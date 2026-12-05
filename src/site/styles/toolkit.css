@@ -1,30 +1,73 @@
+.toolkit-panel {
+  padding: clamp(24px, 3.6vw, 40px);
+  border-radius: var(--radius-l);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-tactile);
+  color: var(--ink-primary);
+}
+
+.toolkit-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: clamp(24px, 3vw, 32px);
+}
+
+.toolkit-header .section-head {
+  margin-bottom: 0;
+}
+
+.toolkit-header .eyebrow {
+  color: var(--ink-muted);
+  text-transform: uppercase;
+}
+
+.toolkit-header .section-title {
+  color: var(--ink-primary);
+}
+
+.toolkit-github-meta {
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
 .tool-groups {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
 }
 
 .tool-group {
   display: grid;
   align-content: start;
-  gap: 4px;
-  padding: 24px;
+  gap: 14px;
+  padding: 20px;
   border-radius: var(--radius);
-  background: var(--surface);
-  border: 1px solid var(--line);
+  background: var(--surface-2);
+  border: 1px solid var(--border-tactile);
+}
+
+.tool-group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
 }
 
 .tool-title {
-  font-size: 1.25rem;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
   font-weight: 500;
-  letter-spacing: -0.01em;
+  color: var(--ink-primary) !important;
 }
 
 .tool-count {
-  margin-bottom: 16px;
-  color: var(--ink-3);
   font-family: var(--mono);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
+  color: var(--ink-muted);
 }
 
 .chips {
@@ -34,8 +77,32 @@
 }
 
 .chip {
-  padding: 8px 12px;
-  border-radius: var(--radius-s);
-  background: var(--surface-2);
-  font-size: 0.9375rem;
+  padding: 6px 13px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-tactile);
+  color: var(--ink-primary);
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  transition: transform 180ms var(--ease), border-color var(--fast) var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .chip:hover {
+    transform: translateY(-2px);
+    border-color: var(--ink-primary);
+  }
+}
+
+@media (max-width: 960px) {
+  .tool-groups {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chip:hover {
+    transform: none;
+  }
 }

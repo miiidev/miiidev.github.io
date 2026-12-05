@@ -1,16 +1,17 @@
 .message-form {
   display: grid;
-  gap: 20px;
+  gap: 16px;
 }
 
 .field {
   display: grid;
-  gap: 8px;
+  gap: 6px;
 }
 
 .field label {
   font-size: 0.875rem;
-  font-weight: 500;
+  font-weight: 700;
+  color: var(--ink-primary);
 }
 
 .field input,
@@ -18,75 +19,56 @@
   width: 100%;
   min-height: 48px;
   padding: 12px 16px;
-  border: 1px solid var(--line);
   border-radius: var(--radius-s);
-  background: var(--surface-2);
-  color: var(--ink);
+  border: 1.5px solid var(--border-tactile);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
   font: inherit;
-  transition:
-    border-color var(--fast) var(--ease),
-    background-color var(--fast) var(--ease);
+  font-size: 0.9375rem;
+  transition: border-color var(--fast) var(--ease), box-shadow var(--fast) var(--ease);
 }
+
 .field textarea {
+  min-height: 112px;
   resize: vertical;
-  min-height: 128px;
 }
-.field input:hover,
-.field textarea:hover {
-  border-color: color-mix(in srgb, var(--ink) 24%, transparent);
-}
-.field input:focus,
-.field textarea:focus {
+
+.field input:focus-visible,
+.field textarea:focus-visible {
   outline: none;
-  border-color: var(--accent);
-  background: var(--surface);
-}
-.field [aria-invalid='true'] {
-  border-color: #d93025;
+  border-color: var(--accent-cobalt);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-cobalt) 22%, transparent);
 }
 
-.field-error {
-  color: #c5221f;
-  font-size: 0.875rem;
-  font-weight: 500;
-}
-@media (prefers-color-scheme: dark) {
-  .field [aria-invalid='true'] {
-    border-color: #ff7b72;
-  }
-  .field-error {
-    color: #ff8f87;
-  }
+.field-error,
+.form-error {
+  color: #dc2626;
+  font-size: 0.8125rem;
+  font-weight: 600;
 }
 
-.message-form .btn {
-  justify-self: start;
+:root[data-theme='dark'] .field-error,
+:root[data-theme='dark'] .form-error {
+  color: #f87171;
 }
 
-.honeypot {
+.form-success {
+  display: grid;
+  gap: 10px;
+  padding: 20px;
+  border-radius: var(--radius);
+  background: var(--bg-tint-mint);
+  border: 1.5px solid var(--border-tactile);
+}
+
+.form-success h3 {
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.form-honeypot {
   position: absolute;
   left: -9999px;
-  width: 1px;
-  height: 1px;
   opacity: 0;
-}
-
-.message-sent {
-  display: grid;
-  justify-items: start;
-  gap: 12px;
-  font-size: 1.125rem;
-  font-weight: 500;
-}
-
-.link {
-  min-height: 44px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--accent-text);
-  font-weight: 500;
-  cursor: pointer;
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  pointer-events: none;
 }

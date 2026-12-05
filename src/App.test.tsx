@@ -50,10 +50,14 @@ describe('App', () => {
     expect(about?.querySelector('.word')?.closest('[aria-hidden="true"]')).not.toBeNull();
   });
 
-  it('lists every milestone in the timeline, read as one list', () => {
+  it('separates experience & achievements from the education timeline', () => {
     render(<App />);
-    const list = screen.getByRole('list', { name: /Milestones/ });
-    expect(within(list).getAllByRole('listitem')).toHaveLength(experience.length + education.length + achievements.length);
+    const expList = screen.getByRole('list', { name: 'Experience and achievements' });
+    expect(within(expList).getAllByRole('listitem', { hidden: false }).filter((li) => li.classList.contains('exp-card'))).toHaveLength(
+      experience.length + achievements.length,
+    );
+    const eduList = screen.getByRole('list', { name: /Milestones: education/ });
+    expect(within(eduList).getAllByRole('listitem')).toHaveLength(education.length);
   });
 
   it('links the hero to the featured case study', () => {

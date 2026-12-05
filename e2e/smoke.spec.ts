@@ -25,9 +25,9 @@ test('never scrolls sideways', async ({ page }) => {
 test('nav jumps to every section', async ({ page }) => {
   const nav = page.getByRole('navigation', { name: 'Primary' });
   const stops = [
-    ['About', 'about', 'Software that sees, learns and holds up.'],
+    ['About', 'about', 'Software that sees, learns and holds up'],
     ['Work', 'work', 'Selected work'],
-    ['Toolkit', 'toolkit', 'What I build with.'],
+    ['Toolkit', 'toolkit', 'What I build with'],
     ['Contact', 'contact', 'Get in touch'],
   ] as const;
   for (const [label, id, heading] of stops) {
@@ -82,7 +82,8 @@ test('self-hosts its faces (no third-party font requests)', async ({ page }) => 
   await page.reload();
   await page.evaluate(() => document.fonts.ready);
   expect([...fontHosts].every((host) => host.startsWith('localhost'))).toBe(true);
-  expect(await page.evaluate(() => document.fonts.check('650 48px "Geist Variable"'))).toBe(true);
+  expect(await page.evaluate(() => document.fonts.check('800 48px "Bricolage Grotesque Variable"'))).toBe(true);
+  expect(await page.evaluate(() => document.fonts.check('400 16px "DM Sans Variable"'))).toBe(true);
 });
 
 test('the featured project in the hero opens its case study', async ({ page }) => {

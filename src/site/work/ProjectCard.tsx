@@ -1,49 +1,77 @@
+import type { CSSProperties } from 'react';
 import type { Project } from '../../data';
 import { asset } from '../../lib/asset';
-import { useParallax } from '../../motion/useParallax';
-import { useReveal } from '../../motion/useReveal';
 
 interface ProjectCardProps {
   project: Project;
   index: number;
+  isActive?: boolean;
+  onFocusSlide?: () => void;
   onOpen: (slug: string) => void;
 }
 
-/** "offline tool" → "Offline tool": sentence case, set in code rather than with text-transform. */
 const sentence = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
-/** One project as a flat card: a neutral panel with the screenshot drifting inside, and the summary. */
-export function ProjectCard({ project: p, index, onOpen }: ProjectCardProps) {
-  const card = useReveal<HTMLLIElement>();
-  const shot = useParallax<HTMLImageElement>(-0.06, 20);
-
+export function ProjectCard({ project: p, index, isActive = true, onFocusSlide, onOpen }: ProjectCardProps) {
   return (
-    <li ref={card} className="project-card" data-flip={index % 2 === 1 || undefined}>
-      <div className="project-panel">
-        {p.image && <img ref={shot} className="project-shot" src={asset(p.image)} alt="" loading="lazy" width={1440} height={684} />}
-      </div>
-      <div className="project-body">
-        <p className="project-meta">
-          <span>{String(index + 1).padStart(2, '0')}</span>
-          <span>{p.year}</span>
-          <span className={`state state-${p.state.replace(' ', '-')}`}>{sentence(p.state)}</span>
-        </p>
-        <h3 className="project-name">
-          {/* The whole card is the target; the button keeps one tab stop and a real name. */}
-          <button type="button" className="project-open" onClick={() => onOpen(p.slug)} aria-haspopup="dialog">
-            {p.title}
-          </button>
-        </h3>
-        <p className="project-summary">{p.description}</p>
-        <p className="project-fact">{p.keyFact}</p>
-        <ul className="tags" aria-label="Built with">
-          {p.tags.map((t) => (
-            <li key={t}>{t}</li>
-          ))}
-        </ul>
-        <span className="project-more" aria-hidden="true">
-          Read the case study <span className="arrow">→</span>
-        </span>
+    <li
+      className="project-card"
+      style={{ '--card-index': index } as CSSProperties}
+      data-active={isActive || undefined}
+    >
+      <div className="project-card-inner">
+        <div className="project-panel">
+          {p.image && (
+            <img
+              className="project-shot"
+              src={asset(p.image)}
+              alt=""
+              loading="lazy"
+              width={1440}
+              height={684}
+            />
+          )}
+        </div>
+
+        <div className="project-body">
+          <p className="project-meta">
+            <span className="project-index">{String(index + 1).padStart(2, '0')}</span>
+            <span className={`state state-${p.state.replace(' ', '-')}`}>● {sentence(p.state)}</span>
+            <span>· {p.year}</span>
+          </p>
+
+          <h3 className="project-name">
+            <button
+              type="button"
+              className="project-open"
+              onClick={() => onOpen(p.slug)}
+              onFocus={onFocusSlide}
+              aria-haspopup="dialog"
+            >
+              {p.title}
+            </button>
+          </h3>
+
+          <p className="project-summary">{p.description}</p>
+
+          <p className="project-fact">
+            <span className="project-fact-label">KEY FACT</span>
+            <span>{p.keyFact}</span>
+          </p>
+
+          <ul className="tags" aria-label="Built with">
+            {p.tags.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+
+          <div className="project-footer-cue" aria-hidden="true">
+            <span className="project-pill-cta">
+              Read case study <span className="arrow">→</span>
+            </span>
+            {p.demo && <span className="project-live-hint">{p.demo.replace(/^https?:\/\//, '')} ↗</span>}
+          </div>
+        </div>
       </div>
     </li>
   );

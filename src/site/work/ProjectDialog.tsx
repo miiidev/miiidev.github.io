@@ -1,31 +1,49 @@
 import { useEffect, useRef } from 'react';
 import type { Project } from '../../data';
 import { asset } from '../../lib/asset';
-import { lockScroll } from '../../motion/engine';
+import { getEngine, lockScroll } from '../../motion/engine';
+import { RikuganPipelineGraphic } from '../MotionRigs';
 
 interface ProjectDialogProps {
   project: Project | null;
   onClose: () => void;
 }
 
-const STUDY: { key: 'problem' | 'approach' | 'result' | 'limits'; label: string }[] = [
-  { key: 'problem', label: 'Problem' },
-  { key: 'approach', label: 'Approach' },
-  { key: 'result', label: 'Result' },
-  { key: 'limits', label: 'Limits' },
+const STUDY: { key: 'problem' | 'approach' | 'result' | 'limits'; label: string; index: string; tint: string }[] = [
+  { key: 'problem', label: 'Problem', index: '01', tint: 'canvas' },
+  { key: 'approach', label: 'Approach', index: '02', tint: 'sky' },
+  { key: 'result', label: 'Result', index: '03', tint: 'mint' },
+  { key: 'limits', label: 'Honest limits', index: '04', tint: 'indigo' },
 ];
 
-/** A project's case study in a native modal dialog: Escape, focus trapping and inertness for free. */
 export function ProjectDialog({ project, onClose }: ProjectDialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
-  // Where the last press began: a text selection dragged out onto the backdrop must not close it.
   const pressedOnBackdrop = useRef(false);
+  const openerScrollY = useRef<number | null>(null);
 
   useEffect(() => {
     const dialog = ref.current;
     if (!dialog) return;
-    if (project && !dialog.open) dialog.showModal();
-    if (!project && dialog.open) dialog.close();
+    if (project && !dialog.open) {
+      openerScrollY.current = window.scrollY;
+      dialog.showModal();
+    }
+    if (!project && dialog.open) {
+      const targetY = openerScrollY.current;
+      openerScrollY.current = null;
+      dialog.close();
+      if (targetY !== null) {
+        const restore = () => {
+          if (Math.abs(window.scrollY - targetY) > 2) {
+            window.scrollTo({ top: targetY, behavior: 'instant' as ScrollBehavior });
+            getEngine()?.getLenis()?.scrollTo(targetY, { immediate: true });
+          }
+        };
+        restore();
+        requestAnimationFrame(restore);
+        window.setTimeout(restore, 60);
+      }
+    }
     lockScroll(!!project);
   }, [project]);
 
@@ -34,10 +52,7 @@ export function ProjectDialog({ project, onClose }: ProjectDialogProps) {
       ref={ref}
       className="sheet"
       aria-labelledby="project-title"
-      // Lets the wheel scroll the case study while the page's inertia engine is stopped.
       data-lenis-prevent
-      // Every close goes through the route exactly once: Escape is routed here instead of letting
-      // the native close event fire onClose a second time (which would go back twice in history).
       onCancel={(e) => {
         e.preventDefault();
         onClose();
@@ -52,38 +67,61 @@ export function ProjectDialog({ project, onClose }: ProjectDialogProps) {
     >
       {project && (
         <article className="sheet-body">
-          <header className="sheet-head">
-            <p className="eyebrow">
-              {project.year} · {project.state.charAt(0).toUpperCase() + project.state.slice(1)}
+          <div className="sheet-handle" aria-hidden="true" />
+
+          <div className="sheet-topbar">
+            <p className="sheet-route-pill">
+              <span className="sheet-dot" aria-hidden="true" />
+              #work/{project.slug} · {project.year} · {project.state}
             </p>
+            <button type="button" className="sheet-close" onClick={onClose}>
+              Close
+            </button>
+          </div>
+
+          <header className="sheet-head">
             <h2 id="project-title" className="sheet-title">
               {project.title}
             </h2>
             <p className="sheet-desc">{project.description}</p>
-            <button type="button" className="sheet-close" onClick={onClose}>
-              Close
-            </button>
           </header>
-          {project.image && <img className="sheet-image" src={asset(project.image)} alt={`${project.title} screenshot`} loading="lazy" width={1440} height={684} />}
+
+          {project.slug === 'rikugan' && <RikuganPipelineGraphic />}
+
+          {project.image && (
+            <img
+              className="sheet-image"
+              src={asset(project.image)}
+              alt={`${project.title} screenshot`}
+              loading="lazy"
+              width={1440}
+              height={684}
+            />
+          )}
+
           <dl className="study">
-            {STUDY.map(({ key, label }) => (
-              <div key={key}>
-                <dt>{label}</dt>
+            {STUDY.map(({ key, label, index, tint }) => (
+              <div key={key} className="study-card" data-tint={tint}>
+                <dt>
+                  {index} · {label}
+                </dt>
                 <dd>{project.caseStudy[key]}</dd>
               </div>
             ))}
             {project.caseStudy.role && (
-              <div>
-                <dt>Role</dt>
+              <div className="study-card" data-tint="canvas">
+                <dt>05 · Role</dt>
                 <dd>{project.caseStudy.role}</dd>
               </div>
             )}
           </dl>
+
           <ul className="tags" aria-label="Built with">
             {project.tags.map((t) => (
               <li key={t}>{t}</li>
             ))}
           </ul>
+
           <p className="sheet-links">
             {project.demo && (
               <a className="btn btn-solid" href={project.demo} target="_blank" rel="noreferrer">

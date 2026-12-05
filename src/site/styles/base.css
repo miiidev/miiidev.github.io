@@ -6,25 +6,28 @@
 
 html {
   scroll-padding-top: var(--header-h);
-  /* Reserve the scrollbar's space so locking scroll for a case study never shifts the page. */
   scrollbar-gutter: stable;
   -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--ink);
+  background: var(--bg-canvas);
+  color: var(--ink-primary);
   font-family: var(--font);
   font-size: 1.0625rem;
-  line-height: 1.6;
-  font-feature-settings: 'ss01', 'cv11';
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: clip;
 }
 
-/* ScrollCraft's inertia (Lenis) needs these to own the wheel without fighting the browser. */
+:root[data-theme-switching] *,
+:root[data-theme-switching] *::before,
+:root[data-theme-switching] *::after {
+  transition: none !important;
+}
+
 html.lenis,
 html.lenis body {
   height: auto;
@@ -36,7 +39,6 @@ html.lenis body {
   overflow: clip;
 }
 
-/* Touch and reduced motion have no engine to stop: hold the page still behind an open case study. */
 html:has(dialog[open]) {
   overflow: hidden;
 }
@@ -59,6 +61,12 @@ figure {
   margin: 0;
 }
 
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+}
+
 ol,
 ul {
   padding: 0;
@@ -76,9 +84,9 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2.5px solid var(--accent-cobalt);
   outline-offset: 3px;
-  border-radius: 6px;
+  border-radius: 8px;
 }
 
 section:focus,
@@ -87,8 +95,8 @@ main:focus {
 }
 
 ::selection {
-  background: var(--accent);
-  color: var(--accent-ink);
+  background: var(--accent-cobalt);
+  color: var(--ink-on-accent);
 }
 
 .sr-only {
@@ -108,12 +116,13 @@ main:focus {
   top: 12px;
   left: 12px;
   z-index: 100;
-  padding: 8px 16px;
-  border-radius: var(--radius-s);
-  background: var(--ink);
-  color: var(--bg);
-  font-weight: 500;
-  transform: translateY(-160%);
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--border-tactile);
+  background: var(--bg-ink-panel);
+  color: #f8fafc;
+  font-weight: 700;
+  transform: translateY(-180%);
   transition: transform var(--fast) var(--ease);
 }
 .skip-link:focus-visible {
@@ -126,36 +135,28 @@ main:focus {
 }
 
 .section {
-  padding-block: clamp(80px, 11vw, 128px);
-}
-
-/* Two sections on the same background share one gap instead of stacking both paddings. */
-.section:not(.section-alt) + .section:not(.section-alt) {
-  padding-top: 0;
-}
-
-.section-alt {
-  background: var(--surface);
+  padding-block: clamp(44px, 6vw, 72px);
 }
 
 .eyebrow {
-  color: var(--ink-3);
+  color: var(--accent-text);
   font-family: var(--mono);
-  font-size: 0.8125rem;
-  font-weight: 400;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
 }
 
 .section-head {
   display: grid;
-  gap: 12px;
-  margin-bottom: clamp(40px, 6vw, 64px);
+  gap: 8px;
+  margin-bottom: clamp(24px, 3.5vw, 36px);
 }
 
 .section-title {
-  max-width: 20ch;
-  font-size: clamp(2.25rem, 5vw, 3.5rem);
-  font-weight: 500;
-  line-height: 1.05;
+  max-width: 24ch;
+  font-size: clamp(2rem, 4.2vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.06;
   letter-spacing: -0.03em;
   text-wrap: balance;
 }
@@ -163,25 +164,30 @@ main:focus {
 .tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: 8px;
 }
 .tags li {
-  padding: 4px 8px;
-  border-radius: var(--radius-xs);
-  background: var(--surface-2);
-  color: var(--ink-2);
-  font-size: 0.8125rem;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-tactile);
+  color: var(--ink-primary);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 500;
 }
 
 .site-footer {
-  padding-block: 32px;
-  border-top: 1px solid var(--line);
-  color: var(--ink-2);
-  font-size: 0.9375rem;
+  padding-block: 28px 36px;
+  border-top: 1.5px solid var(--border-subtle);
+  color: var(--ink-secondary);
+  font-family: var(--mono);
+  font-size: 0.8125rem;
 }
 .footer-inner {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   gap: 16px;
   flex-wrap: wrap;
 }
@@ -189,9 +195,17 @@ main:focus {
   min-height: 44px;
   display: inline-flex;
   align-items: center;
-  margin-block: -12px;
-  transition: color var(--fast) var(--ease);
+  color: var(--accent-text);
+  font-weight: 500;
+  transition: transform var(--fast) var(--spring);
 }
 .footer-inner a:hover {
-  color: var(--ink);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 767px) {
+  /* Reserve space for the mobile thumb-zone sticky bottom dock */
+  .site-footer {
+    padding-bottom: 104px;
+  }
 }

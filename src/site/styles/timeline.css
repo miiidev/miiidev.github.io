@@ -1,177 +1,132 @@
 /*
- * Milestones: a line down the middle that draws itself with the scroll (--fill, 0 to 1, written by
- * Timeline.tsx), a node per milestone that lights when the line reaches it ([data-reached]), and
- * cards on alternating sides. Phones: the line moves to the left and every card sits to its right.
- * The drawn line is the section's one use of the accent; kinds are told apart in words, not hues.
+ * Self-drawing left-rail milestone trail (matching Concept C Figma design).
+ * Drawn on ScrollCraft's shared ticker via --fill (0..1) and [data-reached].
  */
-.timeline-heading {
-  margin-bottom: clamp(32px, 4vw, 48px);
-  font-size: clamp(1.5rem, 2.6vw, 2rem);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-}
-
 .timeline {
   --fill: 0;
-  --axis: 50%;
+  --rail-x: 14px;
   --node: 16px;
+  --node-y: 26px;
   position: relative;
 }
 
 .timeline-track {
   position: absolute;
-  top: 28px;
-  bottom: 28px;
-  left: var(--axis);
-  width: 2px;
-  translate: -1px 0;
-  border-radius: 2px;
-  background: var(--line);
+  top: 0;
+  bottom: 0;
+  left: var(--rail-x);
+  width: 3px;
+  transform: translateX(-50%);
+  border-radius: 99px;
+  background: var(--border-subtle);
+  pointer-events: none;
 }
 
 .timeline-fill {
   position: absolute;
   inset: 0;
-  border-radius: inherit;
-  background: var(--accent);
+  border-radius: 99px;
+  background: var(--accent-cobalt);
+  transform-origin: top center;
   transform: scaleY(var(--fill));
-  transform-origin: 50% 0;
 }
 
-/* The pen: a small square riding the tip of the drawn line. */
 .timeline-pen {
   position: absolute;
   left: 50%;
   top: calc(var(--fill) * 100%);
-  width: 8px;
-  height: 8px;
-  border-radius: 2px;
-  background: var(--accent);
-  translate: -50% -50%;
-  rotate: 45deg;
-  opacity: calc(min(var(--fill) * 40, 1) * (1 - max((var(--fill) - 0.995) * 200, 0)));
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent-cobalt);
+  transform: translate(-50%, -50%);
+  opacity: calc(1 - clamp(0, (var(--fill) - 0.96) * 25, 1));
 }
 
 .milestones {
   display: grid;
-  gap: clamp(20px, 3vw, 32px);
+  gap: 16px;
 }
 
 .milestone {
   position: relative;
+  padding-left: 40px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  column-gap: calc(var(--node) * 2 + 40px);
-  align-items: start;
+  gap: 6px;
 }
 
 .milestone-node {
   position: absolute;
-  top: 28px;
-  left: var(--axis);
+  left: var(--rail-x);
+  top: var(--node-y);
   width: var(--node);
   height: var(--node);
-  translate: -50% -50%;
   border-radius: 50%;
-  background: var(--surface);
-  border: 2px solid var(--line);
+  transform: translate(-50%, -50%) scale(0.82);
+  background: var(--bg-surface);
+  border: 2.5px solid var(--border-subtle);
   transition:
-    background-color 320ms var(--ease),
-    border-color 320ms var(--ease);
+    background-color 300ms var(--ease),
+    border-color 300ms var(--ease),
+    transform 300ms var(--spring);
 }
+
 .milestone[data-reached] .milestone-node {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--accent-cobalt);
+  border-color: var(--border-tactile);
+  transform: translate(-50%, -50%) scale(1);
 }
-/* The ongoing milestone shows a hollow node once reached: still in progress, without a pulse. */
+
+/* Ongoing milestone ("Now") stays a hollow ring so the timeline feels open-ended */
 .milestone[data-ongoing][data-reached] .milestone-node {
-  background: var(--surface);
+  background: var(--bg-surface);
+  border: 3px solid var(--accent-cobalt);
 }
 
 .milestone-when {
-  padding-top: 16px;
-  color: var(--ink-3);
   font-family: var(--mono);
-  font-size: 0.9375rem;
-  font-variant-numeric: tabular-nums;
-  transition: color 320ms var(--ease);
-}
-.milestone[data-reached] .milestone-when {
-  color: var(--ink);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--accent-text);
 }
 
 .milestone-card {
-  position: relative;
   display: grid;
-  gap: 8px;
-  padding: 20px 24px;
+  gap: 6px;
+  padding: 16px 20px;
   border-radius: var(--radius);
-  background: var(--bg);
-  border: 1px solid var(--line);
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-tactile);
+  transition: transform var(--fast) var(--spring), box-shadow var(--fast) var(--ease);
 }
 
-/* Desktop sides: the card faces the line, the period sits across from it. */
-.milestone[data-side='left'] .milestone-card {
-  grid-column: 1;
-  grid-row: 1;
-}
-.milestone[data-side='left'] .milestone-when {
-  grid-column: 2;
-  grid-row: 1;
-}
-.milestone[data-side='right'] .milestone-when {
-  grid-column: 1;
-  grid-row: 1;
-  text-align: right;
-}
-.milestone[data-side='right'] .milestone-card {
-  grid-column: 2;
-  grid-row: 1;
+.milestone-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--tactile-shadow);
 }
 
 .milestone-kind {
-  color: var(--ink-3);
   font-family: var(--mono);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
 }
 
 .milestone-title {
   font-size: 1.125rem;
-  font-weight: 500;
-  line-height: 1.35;
+  font-weight: 700;
+  line-height: 1.25;
 }
 
 .milestone-detail {
-  color: var(--ink-2);
+  color: var(--ink-secondary);
   font-size: 0.9375rem;
 }
 
-@media (max-width: 760px) {
-  .timeline {
-    --axis: 8px;
-  }
-  .milestone {
-    grid-template-columns: 1fr;
-    row-gap: 8px;
-    padding-left: 40px;
-  }
-  .milestone[data-side] .milestone-when,
-  .milestone[data-side] .milestone-card {
-    grid-column: 1;
-    grid-row: auto;
-    text-align: left;
-  }
-  .milestone-when {
-    padding-top: 16px;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .milestone-node,
-  .milestone-when {
-    transition: none;
-  }
-  .timeline-pen {
-    display: none;
+  .milestone-card:hover {
+    transform: none;
+    box-shadow: none;
   }
 }

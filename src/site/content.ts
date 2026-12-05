@@ -93,6 +93,11 @@ export function milestones(): Fact[] {
     .map(({ fact }) => fact);
 }
 
+/** Education milestones only, oldest first, for the dedicated Education timeline. */
+export function educationMilestones(): Fact[] {
+  return milestones().filter((f) => f.kind === 'education');
+}
+
 const FULL_MONTH = /\b(January|February|March|April|May|June|July|August|September|October|November|December)\b/g;
 
 /** A period set for display: one date format (three-letter months) and an en dash between its ends. */

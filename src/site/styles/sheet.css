@@ -1,44 +1,31 @@
-/* A case study: a flat sheet that rises over a dimmed page. */
 .sheet {
-  width: min(100% - 24px, 820px);
-  max-height: min(100dvh - 24px, 920px);
+  width: min(100% - 2 * var(--gutter), 960px);
+  max-height: min(90dvh, 880px);
+  margin: auto;
   padding: 0;
-  border: 0;
+  border: 2px solid var(--border-tactile);
   border-radius: var(--radius-l);
-  background: var(--surface);
-  color: var(--ink);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  overflow: auto;
   overscroll-behavior: contain;
-  opacity: 0;
-  translate: 0 32px;
-  transition:
-    opacity 320ms var(--ease),
-    translate 420ms var(--ease),
-    overlay 420ms allow-discrete,
-    display 420ms allow-discrete;
-}
-.sheet[open] {
   opacity: 1;
-  translate: 0 0;
-}
-@starting-style {
-  .sheet[open] {
-    opacity: 0;
-    translate: 0 32px;
-  }
+  transform: scale(1) translateY(0);
+  transition: opacity 240ms var(--ease), transform 240ms var(--ease);
 }
 
 .sheet::backdrop {
-  background: color-mix(in srgb, #0b0b10 55%, transparent);
-  opacity: 0;
-  transition:
-    opacity 320ms var(--ease),
-    overlay 320ms allow-discrete,
-    display 320ms allow-discrete;
-}
-.sheet[open]::backdrop {
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(4px);
   opacity: 1;
+  transition: opacity 240ms var(--ease);
 }
+
 @starting-style {
+  .sheet[open] {
+    opacity: 0;
+    transform: scale(0.96) translateY(10px);
+  }
   .sheet[open]::backdrop {
     opacity: 0;
   }
@@ -46,69 +33,203 @@
 
 .sheet-body {
   display: grid;
-  gap: 32px;
-  padding: clamp(24px, 5vw, 48px);
+  gap: 22px;
+  padding: clamp(20px, 3.2vw, 36px);
+}
+
+.sheet-handle {
+  display: none;
+  width: 44px;
+  height: 5px;
+  margin-inline: auto;
+  border-radius: 99px;
+  background: var(--border-subtle);
+}
+
+.sheet-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sheet-route-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border-tactile);
+  background: var(--bg-tint-mint);
+  color: var(--status-live);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.sheet-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--status-live);
+}
+
+.sheet-close {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border-tactile);
+  background: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform var(--fast) var(--spring);
+}
+.sheet-close:hover {
+  transform: translateY(-1px);
 }
 
 .sheet-head {
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 8px 16px;
-  align-items: start;
+  gap: 6px;
 }
-.sheet-head .eyebrow {
-  grid-column: 1;
-}
+
 .sheet-title {
-  grid-column: 1;
-  font-size: clamp(2rem, 5vw, 3rem);
-  font-weight: 500;
-  line-height: 1.05;
+  font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.06;
   letter-spacing: -0.03em;
 }
+
 .sheet-desc {
-  grid-column: 1;
-  color: var(--ink-2);
-  font-size: 1.125rem;
-}
-.sheet-close {
-  grid-column: 2;
-  grid-row: 1 / span 3;
-  min-height: 44px;
-  padding: 0 16px;
-  border: 0;
-  border-radius: var(--radius-s);
-  background: var(--surface-2);
-  font-weight: 500;
-  cursor: pointer;
-  transition: background-color var(--fast) var(--ease);
-}
-.sheet-close:hover {
-  background: var(--line);
+  color: var(--ink-secondary);
+  font-size: 1.0625rem;
+  max-width: 60ch;
 }
 
 .sheet-image {
   width: 100%;
   border-radius: var(--radius);
-  background: var(--surface-2);
+  border: 1.5px solid var(--border-tactile);
+  background: var(--bg-canvas);
 }
 
+/* Editable 3-Signal Forensic Fusion Pipeline inside #work/rikugan */
+.pipeline-box {
+  display: grid;
+  gap: 14px;
+  padding: 20px;
+  border-radius: var(--radius);
+  background: var(--bg-ink-panel);
+  border: 2px solid var(--border-tactile);
+  color: #f8fafc;
+}
+
+.pipeline-kicker {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: #a1a1aa;
+}
+
+.pipeline-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+
+.pipeline-node {
+  display: grid;
+  gap: 3px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #141417;
+  border: 1px solid #27272a;
+}
+
+.pipeline-output {
+  background: #fafafa;
+  border-color: #fafafa;
+  color: #09090b;
+}
+
+.pipeline-tag {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: #a1a1aa !important;
+}
+
+.pipeline-title {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.pipeline-sub {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: #a1a1aa;
+}
+
+.pipeline-output .pipeline-tag,
+.pipeline-output .pipeline-sub {
+  color: #52525b !important;
+}
+
+.pipeline-arrow {
+  font-family: var(--mono);
+  font-size: 1.25rem;
+  color: #a1a1aa;
+  text-align: center;
+}
+
+/* 2x2 Bento Case Study Breakdown */
 .study {
   display: grid;
-  gap: 4px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
 }
-.study > div {
+
+.study-card {
   display: grid;
-  grid-template-columns: 8rem 1fr;
-  gap: 4px 24px;
-  padding-block: 16px;
-  border-top: 1px solid var(--line);
+  align-content: start;
+  gap: 8px;
+  padding: 18px 20px;
+  border-radius: var(--radius);
+  border: 1.5px solid var(--border-tactile);
+  background: var(--bg-canvas);
 }
-.study dt {
+
+.study-card[data-tint='sky'] {
+  background: var(--bg-tint-sky);
+}
+.study-card[data-tint='mint'] {
+  background: var(--bg-tint-mint);
+}
+.study-card[data-tint='indigo'] {
+  background: var(--bg-tint-indigo);
+}
+
+.study-card dt {
+  color: var(--accent-text);
+  font-family: var(--mono);
+  font-size: 0.75rem;
   font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
-.study dd {
-  color: var(--ink-2);
+
+.study-card dd {
+  color: var(--ink-primary);
+  font-size: 0.9375rem;
+  line-height: 1.55;
 }
 
 .sheet-links {
@@ -117,15 +238,27 @@
   gap: 12px;
 }
 
-@media (max-width: 640px) {
-  .study > div {
+@media (max-width: 767px) {
+  /* Mobile bottom-sheet presentation */
+  .sheet {
+    width: 100%;
+    max-width: 100%;
+    max-height: 88dvh;
+    margin: auto 0 0;
+    border-radius: 26px 26px 0 0;
+    border-bottom: 0;
+  }
+  .sheet-handle {
+    display: block;
+  }
+  .pipeline-row,
+  .study {
     grid-template-columns: 1fr;
   }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .sheet,
-  .sheet::backdrop {
-    transition: none;
+  .pipeline-arrow {
+    transform: rotate(90deg);
+  }
+  .sheet-links .btn {
+    width: 100%;
   }
 }

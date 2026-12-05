@@ -44,7 +44,13 @@ function Milestone({ fact, index }: { fact: Fact; index: number }) {
  * the line reaches it. Drawn on ScrollCraft's ticker from the smoothed scroll; written to the DOM
  * directly (a CSS variable and a data attribute), so nothing re-renders. Reduced motion: drawn in full.
  */
-export function Timeline({ facts }: { facts: Fact[] }) {
+export function Timeline({
+  facts,
+  label = 'Milestones: education',
+}: {
+  facts: Fact[];
+  label?: string;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const engine = useEngine();
 
@@ -94,7 +100,7 @@ export function Timeline({ facts }: { facts: Fact[] }) {
         <span className="timeline-fill" />
         <span className="timeline-pen" />
       </div>
-      <ol className="milestones" aria-label="Milestones: experience, education and achievements">
+      <ol className="milestones" aria-label={label}>
         {facts.map((f, i) => (
           <Milestone key={`${f.period}-${f.title}`} fact={f} index={i} />
         ))}

@@ -8,8 +8,8 @@
       name="description"
       content="Ahmad Syahmi (miiidev): computer science student at IIUM building AI, computer-vision, and security-focused software."
     />
-    <meta name="theme-color" content="#f6f6f3" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0d0d10" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
     <link rel="canonical" href="https://miiidev.github.io/" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://miiidev.github.io/" />
@@ -18,8 +18,17 @@
       property="og:description"
       content="Computer science student at IIUM building AI, computer-vision, and security-focused software."
     />
-    <meta property="og:image" content="https://miiidev.github.io/assets/profile-avatar.webp" />
+    <meta property="og:image" content="https://miiidev.github.io/assets/profile-avatar.jpeg" />
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem('miiidev-theme');
+          var t = s === 'dark' || s === 'light' ? s : 'dark';
+          document.documentElement.setAttribute('data-theme', t);
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
