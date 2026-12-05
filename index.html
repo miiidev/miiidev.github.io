@@ -9,10 +9,17 @@
       name="description"
       content="Ahmad Syahmi (miiidev): computer science student at IIUM building AI, computer-vision, and security-focused software."
     />
+    <meta name="author" content="Ahmad Syahmi" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
     <link rel="canonical" href="https://miiidev.github.io/" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <link rel="preload" as="image" href="%BASE_URL%assets/profile-avatar.jpeg" fetchpriority="high" />
+
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ahmad Syahmi · miiidev" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:url" content="https://miiidev.github.io/" />
     <meta property="og:title" content="Ahmad Syahmi · Software &amp; AI Developer" />
     <meta
@@ -20,7 +27,124 @@
       content="Computer science student at IIUM building AI, computer-vision, and security-focused software."
     />
     <meta property="og:image" content="https://miiidev.github.io/assets/profile-avatar.jpeg" />
-    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <meta property="og:image:alt" content="Portrait of Ahmad Syahmi" />
+    <meta property="og:image:width" content="1035" />
+    <meta property="og:image:height" content="1280" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Ahmad Syahmi · Software &amp; AI Developer" />
+    <meta
+      name="twitter:description"
+      content="Computer science student at IIUM building AI, computer-vision, and security-focused software."
+    />
+    <meta name="twitter:image" content="https://miiidev.github.io/assets/profile-avatar.jpeg" />
+    <meta name="twitter:image:alt" content="Portrait of Ahmad Syahmi" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://miiidev.github.io/#website",
+            "url": "https://miiidev.github.io/",
+            "name": "Ahmad Syahmi · miiidev",
+            "description": "Portfolio of Ahmad Syahmi (miiidev), computer science student at IIUM building AI, computer-vision, and security-focused software.",
+            "inLanguage": "en",
+            "publisher": { "@id": "https://miiidev.github.io/#person" }
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://miiidev.github.io/#profile",
+            "url": "https://miiidev.github.io/",
+            "name": "Ahmad Syahmi · Software & AI Developer",
+            "isPartOf": { "@id": "https://miiidev.github.io/#website" },
+            "mainEntity": { "@id": "https://miiidev.github.io/#person" }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://miiidev.github.io/#person",
+            "name": "Ahmad Syahmi",
+            "alternateName": "miiidev",
+            "url": "https://miiidev.github.io/",
+            "image": "https://miiidev.github.io/assets/profile-avatar.jpeg",
+            "jobTitle": "Software & AI Developer",
+            "description": "Computer science student at IIUM building AI-powered, computer-vision, and security-focused applications.",
+            "email": "mailto:ahmad.syahmi3211@gmail.com",
+            "address": {
+              "@type": "PostalAddress",
+              "addressCountry": "MY"
+            },
+            "affiliation": {
+              "@type": "CollegeOrUniversity",
+              "name": "International Islamic University Malaysia"
+            },
+            "alumniOf": {
+              "@type": "CollegeOrUniversity",
+              "name": "Centre for Foundation Studies, IIUM"
+            },
+            "knowsAbout": [
+              "Machine Learning",
+              "Computer Vision",
+              "Reinforcement Learning",
+              "Python",
+              "PyTorch",
+              "React",
+              "TypeScript",
+              "Next.js",
+              "Node.js"
+            ],
+            "sameAs": ["https://github.com/miiidev"]
+          },
+          {
+            "@type": "ItemList",
+            "@id": "https://miiidev.github.io/#projects",
+            "name": "Selected Software Projects by Ahmad Syahmi",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "item": {
+                  "@type": "SoftwareSourceCode",
+                  "name": "autoteambuild",
+                  "description": "Pokémon VGC team builder with RL-powered optimization using a MaskablePPO agent on a Gymnasium environment.",
+                  "url": "https://autoteambuild.my",
+                  "codeRepository": "https://github.com/miiidev/autoteambuild",
+                  "programmingLanguage": ["TypeScript", "Python"],
+                  "author": { "@id": "https://miiidev.github.io/#person" }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "item": {
+                  "@type": "SoftwareSourceCode",
+                  "name": "rikugan",
+                  "description": "Local, offline deepfake video detection tool combining EfficientNet-V2, forensic artifact checks, and rPPG pulse analysis.",
+                  "codeRepository": "https://github.com/miiidev/rikugan",
+                  "programmingLanguage": ["Python", "TypeScript"],
+                  "author": { "@id": "https://miiidev.github.io/#person" }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "item": {
+                  "@type": "SoftwareSourceCode",
+                  "name": "LAWCATOR",
+                  "description": "Lightweight static web application for discovering lawyers and law firms in Malaysia with fuzzy search and an interactive map.",
+                  "url": "https://lawcator.vercel.app",
+                  "codeRepository": "https://github.com/miiidev/LAWCATOR",
+                  "programmingLanguage": ["JavaScript", "HTML", "CSS"],
+                  "author": { "@id": "https://miiidev.github.io/#person" }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
     <script>
       (function () {
         try {
@@ -33,6 +157,18 @@
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <main>
+        <h1>Ahmad Syahmi (miiidev)</h1>
+        <p>Software &amp; AI Developer · Computer science student at IIUM building AI, computer-vision, and security-focused software.</p>
+        <ul>
+          <li><a href="https://autoteambuild.my">autoteambuild</a> — Pokémon VGC team builder with RL-powered optimization.</li>
+          <li><a href="https://github.com/miiidev/rikugan">rikugan</a> — Local, offline deepfake video detection tool.</li>
+          <li><a href="https://lawcator.vercel.app">LAWCATOR</a> — Static web app for discovering lawyers and law firms in Malaysia.</li>
+        </ul>
+        <p><a href="resume/">View Résumé</a> · <a href="https://github.com/miiidev">GitHub</a></p>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
